@@ -1,0 +1,23 @@
+[
+  {
+    "title": "UAE Desert",
+    "slug": "desert",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Desert light studies from the Liwa plateau.",
+    "coverPhoto": "liwa-dunes",
+    "order": 0
+  },
+  {
+    "title": "Coastal",
+    "slug": "coastal",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sea, sand and the long blue hour.",
+    "coverPhoto": "fujairah-beach",
+    "order": 1
+  },
+  {
+    "title": "Portrait",
+    "slug": "portrait",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Intimate studio and travel portraits.",
+    "coverPhoto": "portrait-study",
+    "order": 2
+  }
+]

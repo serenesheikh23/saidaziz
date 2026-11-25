@@ -1,0 +1,518 @@
+[
+  {
+    "title": "Fujairah Beach",
+    "slug": "fujairah-beach",
+    "collection": "coastal",
+    "image": "placeholder-02.jpg",
+    "alt": "Rocky coastline at Fujairah with calm sea waves",
+    "width": 1600,
+    "height": 2400,
+    "description": "Sunrise at Fujairah coast",
+    "forSale": true,
+    "order": 0,
+    "options": [
+      {
+        "label": "Standard",
+        "size": "30x40 cm",
+        "frame": "None",
+        "priceAED": 160,
+        "priceUSD": 44,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-fujairah-beach-1-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-fujairah-beach-1-usd"
+      },
+      {
+        "label": "Premium",
+        "size": "50x70 cm",
+        "frame": "None",
+        "priceAED": 280,
+        "priceUSD": 76,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-fujairah-beach-2-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-fujairah-beach-2-usd"
+      },
+      {
+        "label": "Luxe",
+        "size": "50x70 cm",
+        "frame": "White",
+        "priceAED": 420,
+        "priceUSD": 114,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-fujairah-beach-3-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-fujairah-beach-3-usd"
+      }
+    ],
+    "thumbnail": "placeholder-02.thumb.jpg",
+    "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAIAAUDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAYEAADAQEAAAAAAAAAAAAAAAAAAQIRIf/EABQBAQAAAAAAAAAAAAAAAAAAAAP/xAAVEQEBAAAAAAAAAAAAAAAAAAAAEf/aAAwDAQACEQMRAD8AkKmG+YAAyR//2Q=="
+  },
+  {
+    "title": "Liwa Dunes",
+    "slug": "liwa-dunes",
+    "collection": "desert",
+    "image": "placeholder-01.jpg",
+    "alt": "Golden dunes stretching across the Liwa desert at sunset",
+    "width": 2400,
+    "height": 1600,
+    "description": "Evening light on the Liwa dunes, UAE",
+    "forSale": true,
+    "order": 1,
+    "options": [
+      {
+        "label": "Standard",
+        "size": "30x40 cm",
+        "frame": "None",
+        "priceAED": 180,
+        "priceUSD": 49,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-liwa-dunes-1-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-liwa-dunes-1-usd"
+      },
+      {
+        "label": "Premium",
+        "size": "50x70 cm",
+        "frame": "None",
+        "priceAED": 320,
+        "priceUSD": 87,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-liwa-dunes-2-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-liwa-dunes-2-usd"
+      },
+      {
+        "label": "Gallery",
+        "size": "50x70 cm",
+        "frame": "Gold",
+        "priceAED": 480,
+        "priceUSD": 130,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-liwa-dunes-3-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-liwa-dunes-3-usd"
+      }
+    ],
+    "thumbnail": "placeholder-01.thumb.jpg",
+    "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAFAAgDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAZEAEAAgMAAAAAAAAAAAAAAAAAAQIRIVH/xAAUAQEAAAAAAAAAAAAAAAAAAAAA/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AkpjNN8AB/9k="
+  },
+  {
+    "title": "Desert Sunset",
+    "slug": "desert-sunset",
+    "collection": "desert",
+    "image": "placeholder-03.jpg",
+    "alt": "Orange and purple sunset over desert dunes",
+    "width": 1800,
+    "height": 1800,
+    "description": "Desert sunset colors",
+    "forSale": true,
+    "order": 3,
+    "options": [
+      {
+        "label": "Standard",
+        "size": "30x30 cm",
+        "frame": "None",
+        "priceAED": 150,
+        "priceUSD": 41,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-desert-sunset-1-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-desert-sunset-1-usd"
+      },
+      {
+        "label": "Premium",
+        "size": "50x50 cm",
+        "frame": "None",
+        "priceAED": 260,
+        "priceUSD": 70,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-desert-sunset-2-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-desert-sunset-2-usd"
+      },
+      {
+        "label": "Gallery",
+        "size": "50x50 cm",
+        "frame": "Gold",
+        "priceAED": 390,
+        "priceUSD": 106,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-desert-sunset-3-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-desert-sunset-3-usd"
+      }
+    ],
+    "thumbnail": "placeholder-03.thumb.jpg",
+    "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAIAAgDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAYEAEBAAMAAAAAAAAAAAAAAAAAAgESYf/EABQBAQAAAAAAAAAAAAAAAAAAAAD/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCNzM69AB//2Q=="
+  },
+  {
+    "title": "Abu Dhabi Skyline",
+    "slug": "abu-dhabi",
+    "collection": "coastal",
+    "image": "placeholder-04.jpg",
+    "alt": "Abu Dhabi skyline at blue hour with lights on",
+    "width": 2400,
+    "height": 1600,
+    "description": "Urban lights over the Arabian Gulf",
+    "forSale": true,
+    "order": 4,
+    "options": [
+      {
+        "label": "Standard",
+        "size": "30x40 cm",
+        "frame": "None",
+        "priceAED": 170,
+        "priceUSD": 46,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-abu-dhabi-1-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-abu-dhabi-1-usd"
+      },
+      {
+        "label": "Premium",
+        "size": "50x70 cm",
+        "frame": "None",
+        "priceAED": 300,
+        "priceUSD": 81,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-abu-dhabi-2-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-abu-dhabi-2-usd"
+      },
+      {
+        "label": "Gallery",
+        "size": "50x70 cm",
+        "frame": "Gold",
+        "priceAED": 450,
+        "priceUSD": 122,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-abu-dhabi-3-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-abu-dhabi-3-usd"
+      }
+    ],
+    "thumbnail": "placeholder-04.thumb.jpg",
+    "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAFAAgDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAaEAACAgMAAAAAAAAAAAAAAAAAEQECAxMh/8QAFAEBAAAAAAAAAAAAAAAAAAAAA//EABURAQEAAAAAAAAAAAAAAAAAAAAB/9oADAMBAAIRAxEAPwCVjHXU11AAI1j/2Q=="
+  },
+  {
+    "title": "Portrait Study",
+    "slug": "portrait-study",
+    "collection": "portrait",
+    "image": "placeholder-05.jpg",
+    "alt": "Studio portrait with soft lighting",
+    "width": 1600,
+    "height": 2400,
+    "description": "Studio portrait session",
+    "forSale": true,
+    "order": 5,
+    "options": [
+      {
+        "label": "Standard",
+        "size": "30x40 cm",
+        "frame": "None",
+        "priceAED": 190,
+        "priceUSD": 52,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-portrait-study-1-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-portrait-study-1-usd"
+      },
+      {
+        "label": "Premium",
+        "size": "50x70 cm",
+        "frame": "None",
+        "priceAED": 340,
+        "priceUSD": 92,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-portrait-study-2-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-portrait-study-2-usd"
+      },
+      {
+        "label": "Luxe",
+        "size": "50x70 cm",
+        "frame": "Gold",
+        "priceAED": 510,
+        "priceUSD": 138,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-portrait-study-3-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-portrait-study-3-usd"
+      }
+    ],
+    "thumbnail": "placeholder-05.thumb.jpg",
+    "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAIAAUDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAXEAEBAQEAAAAAAAAAAAAAAAABABEC/8QAFAEBAAAAAAAAAAAAAAAAAAAAAP/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AI4OQzCSQf/Z"
+  },
+  {
+    "title": "Oasis Palm",
+    "slug": "oasis-palm",
+    "collection": "desert",
+    "image": "placeholder-06.jpg",
+    "alt": "Palm trees at an oasis in the desert",
+    "width": 1800,
+    "height": 1800,
+    "description": "Desert oasis with palm trees",
+    "forSale": true,
+    "order": 6,
+    "options": [
+      {
+        "label": "Standard",
+        "size": "30x40 cm",
+        "frame": "None",
+        "priceAED": 185,
+        "priceUSD": 50,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-oasis-palm-1-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-oasis-palm-1-usd"
+      },
+      {
+        "label": "Premium",
+        "size": "50x70 cm",
+        "frame": "None",
+        "priceAED": 330,
+        "priceUSD": 89,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-oasis-palm-2-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-oasis-palm-2-usd"
+      },
+      {
+        "label": "Gallery",
+        "size": "50x70 cm",
+        "frame": "Gold",
+        "priceAED": 495,
+        "priceUSD": 134,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-oasis-palm-3-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-oasis-palm-3-usd"
+      }
+    ],
+    "thumbnail": "placeholder-06.thumb.jpg",
+    "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAIAAgDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAZEAEAAgMAAAAAAAAAAAAAAAAAAQIDESH/xAAUAQEAAAAAAAAAAAAAAAAAAAAC/8QAFREBAQAAAAAAAAAAAAAAAAAAABH/2gAMAwEAAhEDEQA/AJK+ONcgAKcf/9k="
+  },
+  {
+    "title": "Blue Hour",
+    "slug": "blue-hour",
+    "collection": "coastal",
+    "image": "placeholder-07.jpg",
+    "alt": "Coastal scene under deep blue sky at blue hour",
+    "width": 2400,
+    "height": 1600,
+    "description": "Blue hour over the water",
+    "forSale": true,
+    "order": 7,
+    "options": [
+      {
+        "label": "Standard",
+        "size": "30x40 cm",
+        "frame": "None",
+        "priceAED": 155,
+        "priceUSD": 42,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-blue-hour-1-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-blue-hour-1-usd"
+      },
+      {
+        "label": "Premium",
+        "size": "50x70 cm",
+        "frame": "None",
+        "priceAED": 275,
+        "priceUSD": 75,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-blue-hour-2-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-blue-hour-2-usd"
+      },
+      {
+        "label": "Gallery",
+        "size": "50x70 cm",
+        "frame": "Gold",
+        "priceAED": 415,
+        "priceUSD": 112,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-blue-hour-3-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-blue-hour-3-usd"
+      }
+    ],
+    "thumbnail": "placeholder-07.thumb.jpg",
+    "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAFAAgDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAZEAEAAgMAAAAAAAAAAAAAAAAAAQITMUH/xAAUAQEAAAAAAAAAAAAAAAAAAAAC/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AkZpXHrgBi//Z"
+  },
+  {
+    "title": "Dune Pattern",
+    "slug": "dune-pattern",
+    "collection": "desert",
+    "image": "placeholder-08.jpg",
+    "alt": "Textured dunes in soft morning light",
+    "width": 1600,
+    "height": 2400,
+    "description": "Patterns in desert sand",
+    "forSale": true,
+    "order": 8,
+    "options": [
+      {
+        "label": "Standard",
+        "size": "30x40 cm",
+        "frame": "None",
+        "priceAED": 175,
+        "priceUSD": 47,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-dune-pattern-1-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-dune-pattern-1-usd"
+      },
+      {
+        "label": "Premium",
+        "size": "50x70 cm",
+        "frame": "None",
+        "priceAED": 310,
+        "priceUSD": 84,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-dune-pattern-2-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-dune-pattern-2-usd"
+      },
+      {
+        "label": "Gallery",
+        "size": "50x70 cm",
+        "frame": "Gold",
+        "priceAED": 470,
+        "priceUSD": 127,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-dune-pattern-3-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-dune-pattern-3-usd"
+      }
+    ],
+    "thumbnail": "placeholder-08.thumb.jpg",
+    "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAIAAUDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAZEAEAAgMAAAAAAAAAAAAAAAAAAQIDETH/xAAVAQEBAAAAAAAAAAAAAAAAAAACA//EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AJGcVdRwBM3/2Q=="
+  },
+  {
+    "title": "Dhow at Dawn",
+    "slug": "dhow-at-dawn",
+    "collection": "coastal",
+    "image": "placeholder-09.jpg",
+    "alt": "Traditional dhow boat at dawn on the water",
+    "width": 1800,
+    "height": 1800,
+    "description": "Traditional fishing boat at sunrise",
+    "forSale": true,
+    "order": 9,
+    "options": [
+      {
+        "label": "Standard",
+        "size": "30x40 cm",
+        "frame": "None",
+        "priceAED": 165,
+        "priceUSD": 45,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-dhow-at-dawn-1-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-dhow-at-dawn-1-usd"
+      },
+      {
+        "label": "Premium",
+        "size": "50x70 cm",
+        "frame": "None",
+        "priceAED": 290,
+        "priceUSD": 79,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-dhow-at-dawn-2-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-dhow-at-dawn-2-usd"
+      },
+      {
+        "label": "Gallery",
+        "size": "50x70 cm",
+        "frame": "White",
+        "priceAED": 435,
+        "priceUSD": 118,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-dhow-at-dawn-3-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-dhow-at-dawn-3-usd"
+      }
+    ],
+    "thumbnail": "placeholder-09.thumb.jpg",
+    "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAIAAgDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAXEAEBAQEAAAAAAAAAAAAAAAAAAQIh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCPzJM9gCg//9k="
+  },
+  {
+    "title": "Sand Dunes",
+    "slug": "sand-dunes",
+    "collection": "desert",
+    "image": "placeholder-10.jpg",
+    "alt": "Abstract pattern of wind-sculpted sand dunes",
+    "width": 2400,
+    "height": 1600,
+    "description": "Minimal sand dune textures",
+    "forSale": true,
+    "order": 10,
+    "options": [
+      {
+        "label": "Standard",
+        "size": "30x40 cm",
+        "frame": "None",
+        "priceAED": 155,
+        "priceUSD": 42,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-sand-dunes-1-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-sand-dunes-1-usd"
+      },
+      {
+        "label": "Premium",
+        "size": "50x70 cm",
+        "frame": "None",
+        "priceAED": 270,
+        "priceUSD": 73,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-sand-dunes-2-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-sand-dunes-2-usd"
+      },
+      {
+        "label": "Gallery",
+        "size": "50x70 cm",
+        "frame": "Gold",
+        "priceAED": 410,
+        "priceUSD": 111,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-sand-dunes-3-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-sand-dunes-3-usd"
+      }
+    ],
+    "thumbnail": "placeholder-10.thumb.jpg",
+    "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAFAAgDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAZEAEAAgMAAAAAAAAAAAAAAAAAAQISMUH/xAAVAQEBAAAAAAAAAAAAAAAAAAACA//EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AI+tYw1wAVH/2Q=="
+  },
+  {
+    "title": "Liwa Night Sky",
+    "slug": "liwa-night",
+    "collection": "desert",
+    "image": "placeholder-11.jpg",
+    "alt": "Desert night sky with stars over dunes",
+    "width": 1600,
+    "height": 2400,
+    "description": "Stars over Liwa desert night",
+    "forSale": true,
+    "order": 11,
+    "options": [
+      {
+        "label": "Standard",
+        "size": "30x40 cm",
+        "frame": "None",
+        "priceAED": 195,
+        "priceUSD": 53,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-liwa-night-1-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-liwa-night-1-usd"
+      },
+      {
+        "label": "Premium",
+        "size": "50x70 cm",
+        "frame": "None",
+        "priceAED": 350,
+        "priceUSD": 95,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-liwa-night-2-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-liwa-night-2-usd"
+      },
+      {
+        "label": "Gallery",
+        "size": "50x70 cm",
+        "frame": "Gold",
+        "priceAED": 525,
+        "priceUSD": 142,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-liwa-night-3-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-liwa-night-3-usd"
+      }
+    ],
+    "thumbnail": "placeholder-11.thumb.jpg",
+    "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAIAAUDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAZEAEAAgMAAAAAAAAAAAAAAAAAAQIDESH/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAv/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AI+2OsTzQCR//9k="
+  },
+  {
+    "title": "Coastal Cliffs",
+    "slug": "coastal-cliffs",
+    "collection": "coastal",
+    "image": "placeholder-12.jpg",
+    "alt": "Limestone cliffs along the coast with turquoise water",
+    "width": 1800,
+    "height": 1800,
+    "description": "Coastal geology and sea",
+    "forSale": true,
+    "order": 12,
+    "options": [
+      {
+        "label": "Standard",
+        "size": "30x40 cm",
+        "frame": "None",
+        "priceAED": 180,
+        "priceUSD": 49,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-coastal-cliffs-1-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-coastal-cliffs-1-usd"
+      },
+      {
+        "label": "Premium",
+        "size": "50x70 cm",
+        "frame": "None",
+        "priceAED": 320,
+        "priceUSD": 87,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-coastal-cliffs-2-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-coastal-cliffs-2-usd"
+      },
+      {
+        "label": "Gallery",
+        "size": "50x70 cm",
+        "frame": "Gold",
+        "priceAED": 480,
+        "priceUSD": 130,
+        "paymentLinkAED": "https://example.com/pay/PLACEHOLDER-coastal-cliffs-3-aed",
+        "paymentLinkUSD": "https://example.com/pay/PLACEHOLDER-coastal-cliffs-3-usd"
+      }
+    ],
+    "thumbnail": "placeholder-12.thumb.jpg",
+    "blurDataUrl": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAIAAgDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAXEAEBAQEAAAAAAAAAAAAAAAAAEQES/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCO2cyAKL//2Q=="
+  }
+]
