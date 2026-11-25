@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
     root: __dirname,
   },
   experimental: {
+    agentUpgrade: "security",
     serverActions: {
       bodySizeLimit: "30mb",
     },
