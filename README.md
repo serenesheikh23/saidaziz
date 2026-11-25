@@ -1,8 +1,8 @@
-# Ghadir Shaar Photography
+# Said Aziz Photography
 
 ## About
 
-A photography portfolio and print shop for Ghadir Shaar. The public site includes a home page, portfolio, collections, photo detail pages with purchase options, a full-screen viewer, an about page, contact and custom-order forms, and policies. A private admin area handles photos, collections, site settings, and publishing to GitHub.
+A photography portfolio and print shop for Said Aziz. The public site includes a home page, portfolio, collections, photo detail pages with purchase options, a full-screen viewer, an about page, contact and custom-order forms, and policies. A private admin area handles photos, collections, site settings, and publishing to GitHub.
 
 ## Tech stack
 
@@ -47,7 +47,7 @@ The site runs at [http://localhost:3000](http://localhost:3000). The admin login
 | `GITHUB_REPO` | Repository where content and uploaded images are stored. |
 | `GITHUB_BRANCH` | Branch to commit to, usually `main`. |
 | `RESEND_API_KEY` | Resend API key for contact and custom-order emails. Optional in development. |
-| `RESEND_FROM_EMAIL` | Verified sender address, for example `Ghadir Shaar <hello@yourdomain.com>`. Defaults to the Resend onboarding address when unset. |
+| `RESEND_FROM_EMAIL` | Verified sender address, for example `Said Aziz <hello@yourdomain.com>`. Defaults to the Resend onboarding address when unset. |
 | `CONTACT_EMAIL` | Recipient for form submissions. Falls back to the contact email in site settings. |
 | `NEXT_PUBLIC_GA_ID` | Google Analytics measurement ID. Analytics is disabled when empty. |
 | `NEXT_PUBLIC_SITE_URL` | Public site URL used for metadata, sitemap, and robots. Use the production URL when deployed. |

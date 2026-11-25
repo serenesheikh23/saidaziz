@@ -65,7 +65,7 @@ export default function Navbar() {
           className={`flex items-baseline gap-2.5 ${focusRing}`}
         >
           <span className="font-display text-lg font-medium tracking-tight text-[#EDEDED]">
-            Ghadir Shaar
+            Said Aziz
           </span>
           <span className="hidden text-[10px] uppercase tracking-[0.32em] text-[#6E6E73] sm:inline">
             Photography
@@ -173,7 +173,7 @@ export default function Navbar() {
 
             <div className="mt-auto border-t border-white/10 pt-6">
               <p className="text-[10px] uppercase tracking-[0.3em] text-[#6E6E73]">
-                Ghadir Shaar Photography
+                Said Aziz Photography
               </p>
               <p className="mt-2 text-xs text-[#9A9A9F]">
                 Light, shadow and silence.

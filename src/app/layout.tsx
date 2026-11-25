@@ -25,14 +25,14 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
   ),
   title: {
-    default: "Ghadir Shaar Photography",
-    template: "%s | Ghadir Shaar Photography",
+    default: "Said Aziz Photography",
+    template: "%s | Said Aziz Photography",
   },
   description:
-    "Light, shadow and silence. Fine art photography by Ghadir Shaar.",
+    "Light, shadow and silence. Fine art photography by Said Aziz.",
   openGraph: {
     type: "website",
-    siteName: "Ghadir Shaar Photography",
+    siteName: "Said Aziz Photography",
     images: ["/photos/placeholder-01.jpg"],
   },
   twitter: {

@@ -29,7 +29,7 @@ export async function sendEmail({
     const { error } = await resend.emails.send({
       from:
         process.env.RESEND_FROM_EMAIL ??
-        "Ghadir Shaar <onboarding@resend.dev>",
+        "Said Aziz <onboarding@resend.dev>",
       to,
       subject,
       text,

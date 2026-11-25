@@ -42,7 +42,7 @@ export default async function AdminLayout({
               <span className="h-7 w-1 rounded-full bg-[#E53935]" />
               <span>
                 <span className="block text-xs font-semibold uppercase tracking-[0.25em] text-[#E53935]">
-                  Ghadir
+                  Said
                 </span>
                 <span className="block text-sm font-medium text-[#EDEDED]">
                   Admin

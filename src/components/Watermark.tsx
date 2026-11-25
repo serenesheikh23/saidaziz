@@ -6,7 +6,7 @@ export default function Watermark() {
       aria-hidden="true"
       className="pointer-events-none absolute bottom-4 right-4 select-none -rotate-6 text-[10px] uppercase tracking-wide text-[#EDEDED] opacity-20"
     >
-      Ghadir Shaar Photography
+      Said Aziz Photography
     </span>
   );
 }

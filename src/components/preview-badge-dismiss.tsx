@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const STORAGE_KEY = "ghadir-preview-dismissed";
+const STORAGE_KEY = "saidaziz-preview-dismissed";
 
 export function PreviewBadgeDismiss() {
   const [visible, setVisible] = useState(false);
