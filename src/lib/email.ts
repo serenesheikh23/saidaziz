@@ -4,6 +4,7 @@ type SendEmailArgs = {
   to: string;
   subject: string;
   text: string;
+  html?: string;
   replyTo?: string;
 };
 
@@ -11,6 +12,7 @@ export async function sendEmail({
   to,
   subject,
   text,
+  html,
   replyTo,
 }: SendEmailArgs): Promise<{ ok: true } | { ok: false; error: string }> {
   if (!process.env.RESEND_API_KEY) {
@@ -33,6 +35,7 @@ export async function sendEmail({
       to,
       subject,
       text,
+      html,
       replyTo,
     });
 

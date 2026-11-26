@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import CustomOrderForm from "@/components/CustomOrderForm";
+import QuoteConcierge from "@/components/QuoteConcierge";
 import { getPhoto } from "@/lib/content";
+import { RESPONSE_TIME_TEXT } from "@/lib/site-config";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Custom order",
-    description: "Commission a custom print.",
+    title: "Request a Custom Quote",
+    description:
+      "Tell Said about your event, portrait, or story. A private consultation, one question at a time.",
   };
 }
 
@@ -25,43 +27,40 @@ export default async function CustomOrderPage({
       <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
           <p className="text-[10px] font-medium uppercase tracking-[0.38em] text-[#E53935]">
-            Custom order
+            Custom quote
           </p>
           <h1 className="mt-4 font-display text-5xl leading-[1.05] tracking-tight text-[#EDEDED] sm:text-6xl">
-            Commission a print
+            Tell me about what you&rsquo;re imagining.
           </h1>
           <p className="mt-5 max-w-md text-base leading-7 text-[#9A9A9F]">
-            Looking for a different size, a framed piece or a photograph that
-            is not in the shop? Share what you have in mind and I will put
-            together the details.
+            A few quiet questions so Said can understand the story, the setting,
+            and how you&rsquo;d like the photographs to feel.
           </p>
 
           <div className="mt-10 border-t border-white/5 pt-6">
             <p className="text-[10px] uppercase tracking-[0.3em] text-[#6E6E73]">
-              What to include
+              A private consultation
             </p>
-            <ul className="mt-4 space-y-3">
-              {[
-                "Your preferred size or dimensions",
-                "Where the print will hang",
-                "Any deadline you are working towards",
-                "A budget range, if you have one",
-              ].map((item) => (
-                <li
-                  key={item}
-                  className="flex gap-3 text-sm leading-6 text-[#9A9A9F]"
-                >
-                  <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-[#E53935]" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-3 max-w-md text-sm leading-6 text-[#9A9A9F]">
+              One question at a time. No obligation, and Said replies
+              personally within {RESPONSE_TIME_TEXT}.
+            </p>
+            <p className="mt-4 text-sm leading-6 text-[#9A9A9F]">
+              Prefer email?{" "}
+              <a
+                href="mailto:aziz.perspectives@gmail.com"
+                className="text-[#EDEDED] underline decoration-[#E53935] underline-offset-4 transition-colors hover:text-[#E53935]"
+              >
+                aziz.perspectives@gmail.com
+              </a>
+            </p>
           </div>
         </div>
 
-        <CustomOrderForm
+        <QuoteConcierge
           initialPhotoSlug={selectedPhoto?.slug}
           initialPhotoTitle={selectedPhoto?.title}
+          responseTimeText={RESPONSE_TIME_TEXT}
         />
       </div>
     </div>

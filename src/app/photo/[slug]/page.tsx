@@ -50,7 +50,7 @@ export default async function PhotoPage({ params }: PhotoPageProps) {
         <div className="relative overflow-hidden rounded-xl border border-white/5 bg-[#242426]">
           <Image
             src={`/photos/${photo.image}`}
-            alt={photo.alt}
+            alt={photo.alt ?? photo.title}
             width={photo.width}
             height={photo.height}
             preload

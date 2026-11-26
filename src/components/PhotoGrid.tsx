@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import type { Photo } from "@/types/content";
-import FullScreenViewer from "./FullScreenViewer";
+import FullScreenViewer, { type ViewerImage } from "./FullScreenViewer";
 
 export default function PhotoGrid({
   photos,
@@ -22,6 +22,16 @@ export default function PhotoGrid({
       </p>
     );
   }
+
+  const viewerImages: ViewerImage[] = photos.map((photo) => ({
+    id: photo.slug,
+    src: `/photos/${photo.image}`,
+    alt: photo.alt ?? photo.title,
+    title: photo.title,
+    feeling: photo.feeling,
+    moment: photo.moment,
+    href: `/photo/${photo.slug}`,
+  }));
 
   return (
     <>
@@ -53,7 +63,7 @@ export default function PhotoGrid({
             >
               <Image
                 src={`/photos/${photo.thumbnail ?? photo.image}`}
-                alt={photo.alt}
+                alt={photo.alt ?? photo.title}
                 width={photo.width}
                 height={photo.height}
                 sizes={
@@ -67,10 +77,15 @@ export default function PhotoGrid({
                 className="h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </button>
-            <figcaption className="flex items-baseline justify-between gap-4 px-4 py-3.5">
+            <figcaption className="flex flex-col sm:flex-row gap-4 px-4 py-3.5 items-baseline">
               <span className="font-display text-lg tracking-tight text-[#EDEDED]">
                 {photo.title}
               </span>
+              {photo.moment && (
+                <p className="font-display italic text-xs text-opacity-60 line-clamp-1">
+                  {photo.moment}
+                </p>
+              )}
               <span className="shrink-0 text-[10px] tracking-[0.25em] text-[#6E6E73]">
                 {String(index + 1).padStart(2, "0")}
               </span>
@@ -81,7 +96,7 @@ export default function PhotoGrid({
 
       {openIndex !== null && (
         <FullScreenViewer
-          photos={photos}
+          images={viewerImages}
           initialIndex={openIndex}
           onClose={() => setOpenIndex(null)}
         />

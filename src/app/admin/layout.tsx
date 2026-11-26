@@ -15,7 +15,9 @@ const NAV_ITEMS = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/photos", label: "Photos" },
   { href: "/admin/collections", label: "Collections" },
+  { href: "/admin/case-studies", label: "Case Studies" },
   { href: "/admin/settings", label: "Site Settings" },
+  { href: "/admin/site-copy", label: "Site Copy" },
 ] as const;
 
 export default async function AdminLayout({

@@ -1,7 +1,7 @@
 "use server";
 
 import fs from "node:fs/promises";
-import path from "node:path";
+import * as path from "path";
 import { revalidatePath } from "next/cache";
 import { ZodError } from "zod";
 import { requireSession } from "@/lib/auth";

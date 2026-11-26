@@ -43,6 +43,12 @@ export default function Footer() {
                   Portfolio
                 </Link>
                 <Link
+                  href="/work"
+                  className="text-[#9A9A9F] transition-colors hover:text-[#EDEDED]"
+                >
+                  Work
+                </Link>
+                <Link
                   href="/about"
                   className="text-[#9A9A9F] transition-colors hover:text-[#EDEDED]"
                 >
@@ -60,6 +66,14 @@ export default function Footer() {
                 >
                   Policies
                 </Link>
+                {process.env.NEXT_PUBLIC_GUIDE_LIVE === "1" && (
+                  <Link
+                    href="/guide"
+                    className="text-[#9A9A9F] transition-colors hover:text-[#EDEDED]"
+                  >
+                    Guide
+                  </Link>
+                )}
               </nav>
             </div>
 

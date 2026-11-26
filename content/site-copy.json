@@ -1,0 +1,89 @@
+{
+  "whatIDo": {
+    "title": "What I Do",
+    "tiles": [
+      {
+        "title": "Events",
+        "feeling": "The second before the speech begins.",
+        "collectionSlug": "events",
+        "image": "events-01"
+      },
+      {
+        "title": "Portraits",
+        "feeling": "Who you are when no one is performing.",
+        "collectionSlug": "portrait",
+        "image": "portrait-study"
+      },
+      {
+        "title": "Editorial",
+        "feeling": "A story told in a single frame.",
+        "collectionSlug": "editorial",
+        "image": "editorial-01"
+      },
+      {
+        "title": "Community",
+        "feeling": "The warmth of a room that belongs to everyone in it.",
+        "collectionSlug": "community",
+        "image": "community-01"
+      }
+    ]
+  },
+  "featuredStory": {
+    "title": "Beyond Borders",
+    "summary": "[[PLACEHOLDER]] RADIUS case study summary goes here — a two-sentence overview of the project, the location, and what makes it notable.",
+    "image": "[[PLACEHOLDER]]collection-portrait",
+    "readMoreUrl": "/work/beyond-borders"
+  },
+  "howItWorks": {
+    "title": "How It Works",
+    "steps": [
+      {
+        "title": "Tell me",
+        "copy": "Share what you're planning and what you want it to feel like."
+      },
+      {
+        "title": "Plan together",
+        "copy": "I handle the logistics, timeline, and shot list so you can stay present."
+      },
+      {
+        "title": "Shoot",
+        "copy": "I work quietly and stay out of the way of the moment."
+      },
+      {
+        "title": "Receive",
+        "copy": "A curated, carefully edited gallery, delivered on time."
+      }
+    ]
+  },
+  "credibilityStrip": {
+    "credentials": [
+      "NYIP Certified Professional Photographer",
+      "PMP, Project Management Professional"
+    ],
+    "featuredWith": ["SFU RADIUS", "Jessel Magazine"]
+  },
+  "testimonials": {
+    "quotes": [
+      {
+        "quote": "[[PLACEHOLDER]] — what it felt like to work with Said",
+        "name": "[[PLACEHOLDER]]",
+        "context": "[[PLACEHOLDER]]"
+      }
+    ]
+  },
+  "finalCTA": {
+    "headline": "Tell me what you're planning. I'll tell you how I'd capture it.",
+    "buttonText": "Request a Custom Quote",
+    "buttonUrl": "/custom-order",
+    "responseTimeText": "24 hours"
+  },
+  "about": {
+    "openingBelief": "I've never been interested in photographs that only show what happened. I want to show what it was like to be there.",
+    "originStory": "[[PLACEHOLDER]] — an 80-150 word origin story from an interview with Said, describing how he fell in love with photography and project management.",
+    "unexpectedCombination": "I trained in photography through NYIP and in project management through PMP. One helps me see the moment. The other helps me make sure nothing gets in its way.",
+    "personalDetail": "[[PLACEHOLDER]] — a personal detail about Said (a hobby, a favorite local spot in Surrey, a meaningful object, etc.).",
+    "workInActionImage": "[[PLACEHOLDER]]",
+    "softClose": "If this sounds like how you want your day remembered, I'd love to hear about it.",
+    "ctaButtonUrl": "/custom-order"
+  }
+}

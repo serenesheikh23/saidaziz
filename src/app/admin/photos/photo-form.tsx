@@ -12,6 +12,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Collection, Photo } from "@/types/content";
 import { savePhotoAction } from "./actions";
+import { FEELINGS } from "@/lib/site-config";
 
 type OptionForm = {
   label: string;
@@ -174,6 +175,8 @@ export default function PhotoForm({
   const [alt, setAlt] = useState(initialData?.alt ?? "");
   const [description, setDescription] = useState(initialData?.description ?? "");
   const [forSale, setForSale] = useState(initialData?.forSale ?? false);
+  const [feeling, setFeeling] = useState(initialData?.feeling ?? "");
+  const [moment, setMoment] = useState(initialData?.moment ?? "");
   const [options, setOptions] = useState<OptionForm[]>(
     initialData?.options.map((option) => ({
       ...option,
@@ -234,6 +237,8 @@ export default function PhotoForm({
     formData.set("description", description);
     formData.set("forSale", forSale ? "true" : "false");
     formData.set("options", JSON.stringify(options));
+    formData.set("feeling", feeling);
+    formData.set("moment", moment);
     if (initialData) {
       formData.set("originalSlug", initialData.slug);
     }
@@ -285,6 +290,16 @@ export default function PhotoForm({
               ))}
             </select>
           </Field>
+          <Field label="Feeling">
+            <select className={inputClass} value={feeling} onChange={(e) => setFeeling(e.target.value)}>
+              <option value="">None</option>
+              {FEELINGS.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.label}
+                </option>
+              ))}
+            </select>
+          </Field>
           <Field label="Alt text">
             <input className={inputClass} value={alt} onChange={(e) => setAlt(e.target.value)} placeholder="Describe the image" />
           </Field>
@@ -297,6 +312,18 @@ export default function PhotoForm({
             <input type="checkbox" checked={forSale} onChange={(e) => setForSale(e.target.checked)} className="h-4 w-4 accent-[#E53935]" />
             <span className="text-sm text-[#EDEDED]">Available for sale</span>
           </label>
+          <Field label="The moment">
+            <input
+              className={inputClass}
+              value={moment}
+              onChange={(e) => setMoment(e.target.value)}
+              placeholder="The second before the speech began."
+              maxLength={120}
+            />
+            <p className="text-xs text-[#6E6E73]">
+              {moment.length}/{120} characters
+            </p>
+          </Field>
         </div>
       </section>
 

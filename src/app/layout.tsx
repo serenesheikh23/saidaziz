@@ -4,6 +4,8 @@ import Analytics from "@/components/Analytics";
 import Footer from "@/components/Footer";
 import PreviewBadge from "@/components/PreviewBadge";
 import SiteFrame from "@/components/SiteFrame";
+import StickyCTA from "@/components/StickyCTA";
+import { HERO_IMAGE, HERO_IMAGE_ALT } from "@/lib/site-config";
 import "./globals.css";
 
 const bodyFont = localFont({
@@ -20,23 +22,33 @@ const displayFont = localFont({
   display: "swap",
 });
 
+const SITE_TITLE =
+  "AZIZ Photography | Events, Portraits & Stories in Metro Vancouver";
+const SITE_DESCRIPTION =
+  "Said Aziz is an NYIP-certified professional photographer capturing events, portraits, and stories across Metro Vancouver, with the craft to make them beautiful and the care to make them true.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
   ),
   title: {
-    default: "Said Aziz Photography",
-    template: "%s | Said Aziz Photography",
+    default: SITE_TITLE,
+    template: "%s | AZIZ Photography",
   },
-  description:
-    "Light, shadow and silence. Fine art photography by Said Aziz.",
+  description: SITE_DESCRIPTION,
   openGraph: {
     type: "website",
-    siteName: "Said Aziz Photography",
-    images: ["/photos/placeholder-01.jpg"],
+    locale: "en_CA",
+    siteName: "AZIZ Photography",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [{ url: HERO_IMAGE, alt: HERO_IMAGE_ALT }],
   },
   twitter: {
     card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [HERO_IMAGE],
   },
   robots: {
     index: true,
@@ -61,6 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteFrame footer={<Footer />} badge={<PreviewBadge />}>
           {children}
         </SiteFrame>
+        <StickyCTA />
         <Analytics />
       </body>
     </html>

@@ -1,0 +1,119 @@
+[
+  {
+    "id": "case-study-beyond-borders",
+    "slug": "beyond-borders",
+    "title": "Beyond Borders",
+    "client": "SFU RADIUS",
+    "year": "[[PLACEHOLDER]] year",
+    "published": false,
+    "featured": true,
+    "heroImage": "/photos/placeholder-01.jpg",
+    "summary": "[[PLACEHOLDER]] Two sentences summarising the Beyond Borders project, who it was for, and what made it worth photographing.",
+    "brief": "[[PLACEHOLDER]] The brief: what SFU RADIUS asked for, the audience, the setting, and the outcome they hoped to create.",
+    "approach": "[[PLACEHOLDER]] The approach: how the project was planned and managed in plain language — timeline, shot list, people, locations, and how the day stayed on track.",
+    "feelingIntro": "[[PLACEHOLDER]] A short introduction to the image sequence — what to look for and what the room felt like.",
+    "images": [
+      {
+        "photoId": "liwa-dunes",
+        "alt": "[[PLACEHOLDER]] Describe this image for screen readers",
+        "caption": "[[PLACEHOLDER]] Optional caption for this image"
+      },
+      {
+        "photoId": "abu-dhabi",
+        "alt": "[[PLACEHOLDER]] Describe this image for screen readers",
+        "caption": "[[PLACEHOLDER]] Optional caption for this image"
+      },
+      {
+        "photoId": "desert-sunset",
+        "alt": "[[PLACEHOLDER]] Describe this image for screen readers",
+        "caption": "[[PLACEHOLDER]] Optional caption for this image"
+      },
+      {
+        "photoId": "blue-hour",
+        "alt": "[[PLACEHOLDER]] Describe this image for screen readers",
+        "caption": "[[PLACEHOLDER]] Optional caption for this image"
+      },
+      {
+        "photoId": "portrait-study",
+        "alt": "[[PLACEHOLDER]] Describe this image for screen readers",
+        "caption": "[[PLACEHOLDER]] Optional caption for this image"
+      },
+      {
+        "photoId": "coastal-cliffs",
+        "alt": "[[PLACEHOLDER]] Describe this image for screen readers",
+        "caption": "[[PLACEHOLDER]] Optional caption for this image"
+      },
+      {
+        "photoId": "dhow-at-dawn",
+        "alt": "[[PLACEHOLDER]] Describe this image for screen readers",
+        "caption": "[[PLACEHOLDER]] Optional caption for this image"
+      },
+      {
+        "photoId": "oasis-palm",
+        "alt": "[[PLACEHOLDER]] Describe this image for screen readers",
+        "caption": "[[PLACEHOLDER]] Optional caption for this image"
+      }
+    ],
+    "pullQuote": {
+      "text": "[[PLACEHOLDER]] A short pull quote from the project",
+      "attribution": "[[PLACEHOLDER]] Attribution"
+    },
+    "result": "[[PLACEHOLDER]] The result: what was delivered, how it was received, and what changed because of the photographs.",
+    "clientQuote": {
+      "text": "[[PLACEHOLDER]] A short quote from the client",
+      "name": "[[PLACEHOLDER]] Client name",
+      "role": "[[PLACEHOLDER]] Client role"
+    },
+    "tags": ["[[PLACEHOLDER]] tag"],
+    "seoDescription": "[[PLACEHOLDER]] A concise SEO description of the Beyond Borders case study for search results and social sharing."
+  },
+  {
+    "id": "case-study-jessel-magazine",
+    "slug": "jessel-magazine",
+    "title": "Jessel Magazine",
+    "client": "Jessel Magazine",
+    "year": "[[PLACEHOLDER]] year",
+    "published": false,
+    "featured": false,
+    "heroImage": "/photos/placeholder-05.jpg",
+    "summary": "[[PLACEHOLDER]] Two sentences summarising the Jessel Magazine project, the story being told, and what made it distinctive.",
+    "brief": "[[PLACEHOLDER]] The brief: what Jessel Magazine asked for, the editorial angle, and the images the story needed.",
+    "approach": "[[PLACEHOLDER]] The approach: how the shoot was planned and managed in plain language — research, timeline, locations, and collaboration with the editor.",
+    "feelingIntro": "[[PLACEHOLDER]] A short introduction to the image sequence — the mood of the story and what to look for.",
+    "images": [
+      {
+        "photoId": "portrait-study",
+        "alt": "[[PLACEHOLDER]] Describe this image for screen readers",
+        "caption": "[[PLACEHOLDER]] Optional caption for this image"
+      },
+      {
+        "photoId": "dune-pattern",
+        "alt": "[[PLACEHOLDER]] Describe this image for screen readers",
+        "caption": "[[PLACEHOLDER]] Optional caption for this image"
+      },
+      {
+        "photoId": "sand-dunes",
+        "alt": "[[PLACEHOLDER]] Describe this image for screen readers",
+        "caption": "[[PLACEHOLDER]] Optional caption for this image"
+      },
+      {
+        "photoId": "liwa-night",
+        "alt": "[[PLACEHOLDER]] Describe this image for screen readers",
+        "caption": "[[PLACEHOLDER]] Optional caption for this image"
+      },
+      {
+        "photoId": "fujairah-beach",
+        "alt": "[[PLACEHOLDER]] Describe this image for screen readers",
+        "caption": "[[PLACEHOLDER]] Optional caption for this image"
+      },
+      {
+        "photoId": "coastal-cliffs",
+        "alt": "[[PLACEHOLDER]] Describe this image for screen readers",
+        "caption": "[[PLACEHOLDER]] Optional caption for this image"
+      }
+    ],
+    "result": "[[PLACEHOLDER]] The result: how the story was published, how it was received, and what it achieved.",
+    "tags": ["[[PLACEHOLDER]] tag"],
+    "seoDescription": "[[PLACEHOLDER]] A concise SEO description of the Jessel Magazine case study for search results and social sharing."
+  }
+]

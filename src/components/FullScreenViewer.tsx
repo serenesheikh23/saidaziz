@@ -11,7 +11,16 @@ import {
   useState,
   type TouchEvent,
 } from "react";
-import type { Photo } from "@/types/content";
+
+export interface ViewerImage {
+  id: string;
+  src: string;
+  alt: string;
+  title: string;
+  feeling?: string;
+  moment?: string;
+  href?: string;
+}
 
 function ArrowIcon({ direction }: { direction: "left" | "right" }) {
   return (
@@ -33,16 +42,16 @@ function ArrowIcon({ direction }: { direction: "left" | "right" }) {
 }
 
 export default function FullScreenViewer({
-  photos,
+  images,
   initialIndex,
   onClose,
 }: {
-  photos: Photo[];
+  images: ViewerImage[];
   initialIndex: number;
   onClose: () => void;
 }) {
   const [index, setIndex] = useState(() =>
-    Math.min(Math.max(initialIndex, 0), Math.max(photos.length - 1, 0))
+    Math.min(Math.max(initialIndex, 0), Math.max(images.length - 1, 0))
   );
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -50,25 +59,27 @@ export default function FullScreenViewer({
 
   const goPrevious = useCallback(() => {
     setIndex((current) =>
-      photos.length === 0 ? 0 : (current - 1 + photos.length) % photos.length
+      images.length === 0 ? 0 : (current - 1 + images.length) % images.length
     );
-  }, [photos.length]);
+  }, [images.length]);
 
   const goNext = useCallback(() => {
     setIndex((current) =>
-      photos.length === 0 ? 0 : (current + 1) % photos.length
+      images.length === 0 ? 0 : (current + 1) % images.length
     );
-  }, [photos.length]);
+  }, [images.length]);
 
   useEffect(() => {
     const previouslyFocused = document.activeElement;
     const previousOverflow = document.body.style.overflow;
 
     document.body.style.overflow = "hidden";
+    document.body.dataset.photoViewer = "open";
     closeButtonRef.current?.focus();
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      delete document.body.dataset.photoViewer;
       if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
     };
   }, []);
@@ -148,8 +159,8 @@ export default function FullScreenViewer({
     }
   }
 
-  const photo = photos[index];
-  if (!photo) return null;
+  const image = images[index];
+  if (!image) return null;
 
   return (
     <div
@@ -168,7 +179,7 @@ export default function FullScreenViewer({
           className="text-[10px] font-medium uppercase tracking-[0.28em] text-[#9A9A9F]"
         >
           {String(index + 1).padStart(2, "0")} /{" "}
-          {String(photos.length).padStart(2, "0")}
+          {String(images.length).padStart(2, "0")}
         </p>
         <button
           ref={closeButtonRef}
@@ -197,7 +208,7 @@ export default function FullScreenViewer({
       <div className="relative min-h-0 flex-1">
         <AnimatePresence initial={false}>
           <motion.div
-            key={photo.slug}
+            key={image.id}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -205,8 +216,8 @@ export default function FullScreenViewer({
             className="absolute inset-0"
           >
             <Image
-              src={`/photos/${photo.image}`}
-              alt={photo.alt}
+              src={image.src}
+              alt={image.alt}
               fill
               sizes="100vw"
               loading="eager"
@@ -220,7 +231,7 @@ export default function FullScreenViewer({
           type="button"
           onClick={goPrevious}
           aria-label="Previous photo"
-          disabled={photos.length < 2}
+          disabled={images.length < 2}
           className="absolute left-4 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-black/30 text-[#EDEDED] backdrop-blur-sm transition-colors hover:border-white/25 hover:bg-black/50 disabled:pointer-events-none disabled:opacity-30 md:flex"
         >
           <ArrowIcon direction="left" />
@@ -229,7 +240,7 @@ export default function FullScreenViewer({
           type="button"
           onClick={goNext}
           aria-label="Next photo"
-          disabled={photos.length < 2}
+          disabled={images.length < 2}
           className="absolute right-4 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-black/30 text-[#EDEDED] backdrop-blur-sm transition-colors hover:border-white/25 hover:bg-black/50 disabled:pointer-events-none disabled:opacity-30 md:flex"
         >
           <ArrowIcon direction="right" />
@@ -237,21 +248,35 @@ export default function FullScreenViewer({
       </div>
 
       <div className="relative z-10 flex items-end justify-between gap-6 px-5 py-5 sm:px-8">
-        <h2 className="min-w-0 truncate font-display text-xl tracking-tight text-[#EDEDED] sm:text-2xl">
-          {photo.title}
-        </h2>
-        <Link
-          href={`/photo/${photo.slug}`}
-          className="group inline-flex shrink-0 items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#EDEDED] transition-colors hover:text-[#E53935]"
-        >
-          View details
-          <span
-            aria-hidden="true"
-            className="transition-transform duration-300 group-hover:translate-x-1"
+        <div className="flex flex-col gap-2">
+          <h2 className="min-w-0 truncate font-display text-xl tracking-tight text-[#EDEDED] sm:text-2xl">
+            {image.title}
+          </h2>
+          {image.feeling && (
+            <p className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#9A9A9F]">
+              {image.feeling}
+            </p>
+          )}
+          {image.moment && (
+            <p className="font-display italic text-sm text-opacity-60 line-clamp-1">
+              {image.moment}
+            </p>
+          )}
+        </div>
+        {image.href ? (
+          <Link
+            href={image.href}
+            className="group inline-flex shrink-0 items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#EDEDED] transition-colors hover:text-[#E53935]"
           >
-            &rarr;
-          </span>
-        </Link>
+            View details
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            >
+              &rarr;
+            </span>
+          </Link>
+        ) : null}
       </div>
     </div>
   );

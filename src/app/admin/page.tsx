@@ -32,7 +32,7 @@ export default function AdminDashboardPage() {
   const issues: Issue[] = [];
 
   for (const photo of photos) {
-    if (photo.alt.trim() === "") {
+    if (!photo.alt || photo.alt.trim() === "") {
       issues.push({
         id: `alt-${photo.slug}`,
         title: photo.title,

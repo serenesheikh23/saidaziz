@@ -77,15 +77,7 @@ export async function POST(request: Request): Promise<Response> {
     expectedEmail.length > 0 &&
     email.toLowerCase() === expectedEmail.toLowerCase();
 
-  // --- DEBUGGING LOGS ADDED HERE ---
-  console.log("\n=== LOGIN DEBUG ===");
-  console.log("Typed Email:", JSON.stringify(email));
-  console.log("Env Email:  ", JSON.stringify(expectedEmail));
-  console.log("Typed Pass: ", JSON.stringify(password));
-  console.log("Env Hash:   ", JSON.stringify(passwordHash));
-  console.log("Email matches:", emailMatches);
-  console.log("Pass matches: ", passwordMatches);
-  console.log("===================\n");
+  
 
   if (!emailMatches || !passwordMatches) {
     return json({ error: "Invalid credentials" }, 401);

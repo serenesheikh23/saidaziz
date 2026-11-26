@@ -2,7 +2,7 @@
 
 import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
-import path from "node:path";
+import * as path from "path";
 import sharp from "sharp";
 import { revalidatePath } from "next/cache";
 import { ZodError } from "zod";

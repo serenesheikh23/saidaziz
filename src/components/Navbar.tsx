@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/portfolio", label: "Portfolio" },
+  { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -92,6 +93,12 @@ export default function Navbar() {
               </Link>
             );
           })}
+          <Link
+            href="/custom-order"
+            className={`inline-flex h-9 items-center justify-center rounded-full border border-white/25 px-4 text-[10px] font-medium uppercase tracking-[0.2em] text-[#EDEDED] transition-colors hover:border-[#EDEDED] hover:bg-white/5 ${focusRing}`}
+          >
+            Request a Quote
+          </Link>
         </nav>
 
         <button
@@ -164,9 +171,17 @@ export default function Navbar() {
             </div>
 
             <Link
+              href="/custom-order"
+              onClick={() => setOpen(false)}
+              className={`mt-8 inline-flex h-12 items-center justify-center rounded-full border border-white/25 px-6 text-[10px] font-medium uppercase tracking-[0.2em] text-[#EDEDED] transition-colors hover:border-[#EDEDED] hover:bg-white/5 ${focusRing}`}
+            >
+              Request a Quote
+            </Link>
+
+            <Link
               href="/policies"
               onClick={() => setOpen(false)}
-              className={`mt-8 text-[10px] uppercase tracking-[0.3em] text-[#6E6E73] transition-colors hover:text-[#EDEDED] ${focusRing}`}
+              className={`mt-6 text-[10px] uppercase tracking-[0.3em] text-[#6E6E73] transition-colors hover:text-[#EDEDED] ${focusRing}`}
             >
               Policies
             </Link>

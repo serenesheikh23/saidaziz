@@ -4,8 +4,8 @@ import { readCollections, readPhotos } from "@/lib/content";
 import { DeletePhotoButton } from "./delete-photo-button";
 import { ReorderButtons } from "./reorder-buttons";
 
-function AltBadge({ alt }: { alt: string }) {
-  const ok = alt.trim() !== "";
+function AltBadge({ alt }: { alt?: string }) {
+  const ok = !alt || alt.trim() === "";
   return (
     <span
       role="img"
@@ -66,7 +66,7 @@ export default async function AdminPhotosPage({
     if (collection && photo.collection !== collection) return false;
     if (!needle) return true;
     return [photo.title, photo.slug, photo.description, photo.alt].some((value) =>
-      value.toLowerCase().includes(needle)
+      value?.toLowerCase().includes(needle)
     );
   });
   const hasFilters = needle !== "" || collection !== "";
