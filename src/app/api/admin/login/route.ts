@@ -54,20 +54,21 @@ export async function POST(request: Request): Promise<Response> {
   const record = payload as Record<string, unknown>;
   const email = typeof record.email === "string" ? record.email.trim() : "";
   const password =
-    typeof record.password === "string" ? record.password : "";
+    typeof record.password === "string" ? record.password.trim() : "";
 
   if (!email || !password) {
     return json({ error: "Invalid credentials" }, 400);
   }
 
   const expectedEmail = (process.env.ADMIN_EMAIL ?? "").trim();
-  const passwordHash = process.env.ADMIN_PASSWORD_HASH ?? "";
+  const passwordHash = (process.env.ADMIN_PASSWORD_HASH ?? "").trim();
 
   let passwordMatches = false;
   if (passwordHash) {
     try {
       passwordMatches = await bcrypt.compare(password, passwordHash);
-    } catch {
+    } catch (err) {
+      console.error("Bcrypt error:", err);
       passwordMatches = false;
     }
   }
@@ -75,6 +76,16 @@ export async function POST(request: Request): Promise<Response> {
   const emailMatches =
     expectedEmail.length > 0 &&
     email.toLowerCase() === expectedEmail.toLowerCase();
+
+  // --- DEBUGGING LOGS ADDED HERE ---
+  console.log("\n=== LOGIN DEBUG ===");
+  console.log("Typed Email:", JSON.stringify(email));
+  console.log("Env Email:  ", JSON.stringify(expectedEmail));
+  console.log("Typed Pass: ", JSON.stringify(password));
+  console.log("Env Hash:   ", JSON.stringify(passwordHash));
+  console.log("Email matches:", emailMatches);
+  console.log("Pass matches: ", passwordMatches);
+  console.log("===================\n");
 
   if (!emailMatches || !passwordMatches) {
     return json({ error: "Invalid credentials" }, 401);

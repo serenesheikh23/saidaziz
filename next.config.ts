@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  images: {
+    qualities: [75, 85],
+  },
   experimental: {
     agentUpgrade: "security",
     serverActions: {
