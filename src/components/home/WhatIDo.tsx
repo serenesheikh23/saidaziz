@@ -84,7 +84,7 @@ export default function WhatIDo() {
         <div className="flex flex-col gap-5 border-t border-white/10 pt-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[10px] font-medium uppercase tracking-[0.35em] text-[var(--accent)]">
-              What I Do
+              Disciplines
             </p>
             <h2 className="mt-3 font-display text-5xl tracking-[-0.03em] text-[var(--text)] sm:text-6xl md:text-7xl">
               What I Do
