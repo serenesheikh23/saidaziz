@@ -82,7 +82,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="hero-full relative isolate flex w-full items-end overflow-hidden bg-[#1C1C1E]"
+      className="hero-full relative isolate flex w-full items-center overflow-hidden bg-[#1C1C1E] sm:items-end"
     >
       <div
         className="absolute inset-0 -z-10 overflow-hidden reduced-motion"
@@ -144,7 +144,7 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#1C1C1E]/85 via-[#1C1C1E]/25 to-transparent" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-16 pt-32 text-center sm:px-8 sm:pb-24 sm:text-left">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-16 pt-28 text-center sm:px-8 sm:pb-24 sm:pt-32 sm:text-left">
         <div className="max-w-3xl">
           <div className="hero-enter">
             <h1 className="font-display text-5xl leading-[0.95] tracking-[-0.035em] text-[#EDEDED] sm:text-6xl md:text-7xl lg:text-8xl">
@@ -160,7 +160,7 @@ export default function Hero() {
           <div className="hero-enter hero-enter-3 mt-9 flex flex-col items-center gap-3 sm:items-start">
             <Link
               href="/custom-order"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-[#EDEDED] px-8 text-xs font-medium uppercase tracking-[0.2em] text-[#1C1C1E] transition-colors duration-300 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible-ring-[#E53935] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C1C1E]"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-[#EDEDED] px-8 text-xs font-medium uppercase tracking-[0.2em] text-[#1C1C1E] transition-colors duration-300 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E53935] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C1C1E]"
             >
               Request a Custom Quote
             </Link>

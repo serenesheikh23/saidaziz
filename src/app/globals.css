@@ -421,6 +421,14 @@ a.btn-primary {
   outline-offset: 2px;
 }
 
+/* Inputs already show a border + ring on focus, so suppress the global
+   outline to avoid a second contrasting ring. */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
 /* =========================
    Dashed amber sentinel (retained from original)
    ===================== */

@@ -162,6 +162,7 @@ export default function QuoteConcierge({
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [ready, setReady] = useState(false);
+  const [draftLoaded, setDraftLoaded] = useState(false);
   const [state, formAction, isPending] = useActionState(
     saveQuoteAction,
     INITIAL_STATE
@@ -190,6 +191,7 @@ export default function QuoteConcierge({
               photoSlug: initialPhotoSlug ?? "",
               photoTitle: initialPhotoTitle ?? "",
             }));
+            setDraftLoaded(true);
           }
         }
       } catch {
@@ -279,6 +281,19 @@ export default function QuoteConcierge({
     } catch {
       // Ignore history failures.
     }
+  }
+
+  function clearDraft() {
+    try {
+      window.sessionStorage.removeItem(DRAFT_KEY);
+    } catch {
+      // Ignore storage failures.
+    }
+
+    setValues(createInitialValues(initialPhotoSlug, initialPhotoTitle));
+    setErrors({});
+    setStep(1);
+    setDraftLoaded(false);
   }
 
   function validateCurrent(): boolean {
@@ -469,6 +484,21 @@ export default function QuoteConcierge({
         defaultValue=""
       />
 
+      {draftLoaded ? (
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <p className="text-[10px] uppercase tracking-[0.24em] text-[var(--text-faint)]">
+            Draft restored
+          </p>
+          <button
+            type="button"
+            onClick={clearDraft}
+            className="rounded-sm text-[10px] uppercase tracking-[0.24em] text-[var(--text-muted)] underline-offset-4 transition-colors hover:text-[var(--text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60"
+          >
+            Clear draft
+          </button>
+        </div>
+      ) : null}
+
       {values.photoTitle ? (
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-3 py-1.5 text-xs text-[var(--text)]">
           <span>For: {values.photoTitle}</span>
@@ -503,7 +533,7 @@ export default function QuoteConcierge({
           id="quote-step-heading"
           ref={headingRef}
           tabIndex={-1}
-          className="font-display text-[var(--text-faint)]xl leading-tight tracking-tight text-[var(--text)] focus:outline-none sm:text-4xl"
+          className="font-display text-3xl leading-tight tracking-tight text-[var(--text)] focus:outline-none sm:text-4xl"
         >
           {STEP_QUESTIONS[step - 1] ?? ""}
         </h2>

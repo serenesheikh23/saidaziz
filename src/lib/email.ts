@@ -27,11 +27,12 @@ export async function sendEmail({
 
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
+    const from =
+      process.env.RESEND_FROM_EMAIL?.trim() ||
+      "AZIZ Photography <onboarding@resend.dev>";
 
     const { error } = await resend.emails.send({
-      from:
-        process.env.RESEND_FROM_EMAIL?.trim() ||
-        "AZIZ Photography <onboarding@resend.dev>",
+      from,
       to,
       subject,
       text,
@@ -40,13 +41,19 @@ export async function sendEmail({
     });
 
     if (error) {
-      console.error("[email] Resend rejected the message:", error);
+      console.error(
+        "[email] Resend rejected the message",
+        JSON.stringify({ from, to, subject, error })
+      );
       return { ok: false, error: "Could not send email." };
     }
 
     return { ok: true };
   } catch (err) {
-    console.error("[email] Unexpected send failure:", err);
+    console.error(
+      "[email] Unexpected send failure",
+      JSON.stringify({ to, subject, error: err instanceof Error ? err.message : String(err) })
+    );
     return { ok: false, error: "Could not send email." };
   }
 }

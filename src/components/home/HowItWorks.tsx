@@ -44,7 +44,7 @@ export default function HowItWorks({ title, steps }: HowItWorksProps) {
           </div>
         </div>
 
-        <div className="mt-20 flex items-center justify-center gap-8 sm:gap-16 lg:grid lg:grid-cols-4">
+        <div className="mt-20 grid grid-cols-1 gap-8 md:grid-cols-4">
           {steps.map((step, index) => (
             <Step key={index} title={step.title} copy={step.copy} />
           ))}

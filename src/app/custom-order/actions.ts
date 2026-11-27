@@ -299,7 +299,10 @@ export async function saveQuoteAction(
   });
 
   if (!clientResult.ok) {
-    console.error("[quote] Client confirmation email failed to send.");
+    console.warn(
+      "[quote] Client confirmation email failed; quote still accepted.",
+      JSON.stringify({ to: data.email, error: clientResult.error })
+    );
   }
 
   return { success: true, firstName };

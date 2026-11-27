@@ -55,7 +55,7 @@ export default function AboutPage() {
   const strongWord = getEmotionallyStrongWord(copy.about.openingBelief);
 
   return (
-    <div className="relative">
+    <div className="relative mx-auto w-full max-w-3xl px-6 pt-28 pb-24 sm:px-8 sm:pt-36">
       <FadeIn>
         <header className="mb-12">
           <p className="text-[10px] font-medium uppercase tracking-[0.38em] text-[#E53935]">
@@ -131,7 +131,6 @@ export default function AboutPage() {
         ) : (
           /* Mobile stacked layout */
           <div className="mt-12 space-y-6 border-t border-white/5 pt-10 text-base leading-8 text-[#EDEDED] sm:mt-14 sm:text-lg sm:leading-9">
-            <p>{copy.about.openingBelief}</p>
             {!isPlaceholder(copy.about.originStory) ? (
               <p>{copy.about.originStory}</p>
             ) : isProd ? null : (
@@ -161,12 +160,6 @@ export default function AboutPage() {
           <p className="text-sm text-[var(--text-faint)]">Signature</p>
         </div>
       )}
-
-      <FadeIn >
-        <div className="prose max-w-2xl mx-auto text-base leading-relaxed text-[#EDEDED]">
-          <p>{copy.about.softClose}</p>
-        </div>
-      </FadeIn>
 
       <FadeIn>
         <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">

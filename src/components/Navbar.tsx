@@ -51,16 +51,6 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  // Track if we've scrolled past 80px for header background
-  const [scrolledPast80, setScrolledPast80] = useState(false);
-
-  useEffect(() => {
-    const rafId = requestAnimationFrame(() => {
-      setScrolledPast80(window.scrollY >= 80);
-    });
-    return () => cancelAnimationFrame(rafId);
-  }, []);
-
   return (
     <header
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
@@ -143,7 +133,7 @@ export default function Navbar() {
     aria-label="Mobile menu"
     role="dialog"
     aria-modal="true"
-    className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/80 backdrop-blur-md"
+    className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#1C1C1E] p-6"
   >
     <button
       aria-label="Close menu"
