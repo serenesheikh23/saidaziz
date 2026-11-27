@@ -83,12 +83,16 @@ function GalleryFigure({
         )}
       </button>
 
-      {image.caption && !image.isPlaceholder ? (
-        <figcaption className="mt-3 text-xs leading-5 text-[var(--text-muted)]">
-          {image.caption}
-          <span className="section-index ml-2">{" "}{String(index + 1).padStart(2, "0")}</span>
-        </figcaption>
-      ) : null}
+      <figcaption className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="caption-meta">
+          Frame {String(index + 1).padStart(2, "0")}
+        </span>
+        {image.caption && !image.isPlaceholder ? (
+          <span className="font-display text-xs italic leading-5 text-[var(--text-faint)]">
+            {image.caption}
+          </span>
+        ) : null}
+      </figcaption>
 
       {image.isPlaceholder ? (
         <PlaceholderNote
