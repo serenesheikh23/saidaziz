@@ -63,7 +63,10 @@ export async function saveContactAction(
 
   const { name, email, message } = parsed.data;
   const site = readSite();
-  const to = process.env.CONTACT_EMAIL ?? site.contactEmail;
+  const to =
+    process.env.CONTACT_EMAIL?.trim() ||
+    site.contactEmail ||
+    "aziz.perspectives@gmail.com";
 
   const result = await sendEmail({
     to,

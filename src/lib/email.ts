@@ -30,8 +30,8 @@ export async function sendEmail({
 
     const { error } = await resend.emails.send({
       from:
-        process.env.RESEND_FROM_EMAIL ??
-        "Said Aziz <onboarding@resend.dev>",
+        process.env.RESEND_FROM_EMAIL?.trim() ||
+        "AZIZ Photography <onboarding@resend.dev>",
       to,
       subject,
       text,
@@ -40,13 +40,13 @@ export async function sendEmail({
     });
 
     if (error) {
-      console.error("[email] Resend rejected the message");
+      console.error("[email] Resend rejected the message:", error);
       return { ok: false, error: "Could not send email." };
     }
 
     return { ok: true };
-  } catch {
-    console.error("[email] Unexpected send failure");
+  } catch (err) {
+    console.error("[email] Unexpected send failure:", err);
     return { ok: false, error: "Could not send email." };
   }
 }

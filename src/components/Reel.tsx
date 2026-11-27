@@ -114,7 +114,7 @@ function Reel({ photos }: ReelProps) {
               }}
             >
               <span aria-hidden="true" className="label-caps text-xs">
-                &
+                {"\u2039"}
               </span>
             </button>
             <button
@@ -130,7 +130,7 @@ function Reel({ photos }: ReelProps) {
               }}
             >
               <span aria-hidden="true" className="label-caps text-xs">
-                &
+                {"\u203A"}
               </span>
             </button>
           </>

@@ -11,7 +11,8 @@ import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { verifyOrigin } from "@/lib/security";
 import { RESPONSE_TIME_TEXT } from "@/lib/site-config";
 
-const ADMIN_EMAIL = "aziz.perspectives@gmail.com";
+const ADMIN_EMAIL =
+  process.env.CONTACT_EMAIL?.trim() || "aziz.perspectives@gmail.com";
 
 type EmailRow = { label: string; value: string };
 

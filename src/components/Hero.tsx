@@ -148,7 +148,8 @@ export default function Hero() {
         <div className="max-w-3xl">
           <div className="hero-enter">
             <h1 className="font-display text-5xl leading-[0.95] tracking-[-0.035em] text-[#EDEDED] sm:text-6xl md:text-7xl lg:text-8xl">
-              Photographs that remember how <span className="italic-accent">felt</span>.
+              Photographs that remember how it{" "}
+              <span className="italic-accent">felt</span>.
             </h1>
           </div>
           <p className="hero-enter hero-enter-2 mx-auto mt-6 max-w-[36rem] text-base leading-7 text-[#EDEDED]/70 sm:mx-0 sm:text-lg sm:leading-8">

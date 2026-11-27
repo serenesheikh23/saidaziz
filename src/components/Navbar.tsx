@@ -150,12 +150,12 @@ export default function Navbar() {
       onClick={() => setOpen(false)}
       className="absolute top-4 right-4 text-2xl text-text-faint hover:text-close focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-[var(--bg)]"
     >
-      &
+      {"\u00D7"}
     </button>
 
     <div className="flex flex-col items-center gap-8">
       {/* Navigation links with section-index numbers */}
-      <div className="space-y-8">
+      <div className="flex flex-col gap-4">
         {LINKS.map((link) => {
           const active = isActive(pathname, link.href);
           const index = LINKS.indexOf(link) + 1;
@@ -182,7 +182,7 @@ export default function Navbar() {
           Said Aziz Photography
         </p>
         <p className="mt-2 text-base leading-6 text-text">
-          aziz.perspectives@gmail.com · +1 (604) 555-0123
+          aziz.perspectives@gmail.com · +1 778-322-6565
         </p>
         <div className="mt-4">
           <a

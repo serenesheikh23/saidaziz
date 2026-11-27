@@ -15,6 +15,21 @@ export default function PhotoGrid({
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
+  // Determine effective columns based on viewport
+  const [effectiveColumns, setEffectiveColumns] = useState(columns as 1 | 2 | 3);
+  useEffect(() => {
+    const updateColumns = () => {
+      const w = typeof window !== "undefined" ? window.innerWidth : 0;
+      if (w < 640) setEffectiveColumns(1);
+      else if (w < 1024) setEffectiveColumns(2);
+      else setEffectiveColumns(columns);
+    };
+    updateColumns();
+    const handleResize = () => requestAnimationFrame(updateColumns);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [columns]);
+
   if (photos.length === 0) {
     return (
       <p className="rounded-lg border border-white/5 bg-[#242426] px-5 py-10 text-sm text-[#9A9A9F]">
@@ -32,21 +47,6 @@ export default function PhotoGrid({
     moment: photo.moment,
     href: `/photo/${photo.slug}`,
   }));
-
-  // Determine effective columns based on viewport
-  const [effectiveColumns, setEffectiveColumns] = useState(columns as 1 | 2 | 3);
-  useEffect(() => {
-    const updateColumns = () => {
-      const w = typeof window !== "undefined" ? window.innerWidth : 0;
-      if (w < 640) setEffectiveColumns(1);
-      else if (w < 1024) setEffectiveColumns(2);
-      else setEffectiveColumns(columns);
-    };
-    updateColumns();
-    const handleResize = () => requestAnimationFrame(updateColumns);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [columns]);
 
   return (
     <>
