@@ -48,8 +48,9 @@ export default function Testimonials({ quotes }: TestimonialsProps) {
                     <PlaceholderNote value={quote.quote} fallback="testimonial quote" />
                   ) : (
                     <p className="border-l-2 border-[var(--accent)] pl-4">
-                      " {quote.quote} "
-                      <span className="text-[var(--accent)]">\u201d</span>
+                      <span className="text-[var(--accent)]" aria-hidden="true">&ldquo;</span>
+                      {" "}{quote.quote}{" "}
+                      <span className="text-[var(--accent)]" aria-hidden="true">&rdquo;</span>
                     </p>
                   )}
                 </blockquote>
