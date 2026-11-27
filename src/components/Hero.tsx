@@ -82,7 +82,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative isolate flex min-h-[100svh] w-full items-end overflow-hidden bg-[#1C1C1E]"
+      className="hero-full relative isolate flex w-full items-end overflow-hidden bg-[#1C1C1E]"
     >
       <div
         className="absolute inset-0 -z-10 overflow-hidden reduced-motion"

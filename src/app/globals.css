@@ -407,3 +407,8 @@ a.btn-primary {
   font-size: 0.875rem;
   margin: 1rem 0;
 }
+/* svh with vh fallback for older browsers */
+.hero-full {
+  min-height: 100vh;
+  min-height: 100svh;
+}
