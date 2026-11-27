@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CaseStudyGallery from "@/components/CaseStudyGallery";
 import { FadeIn } from "@/components/FadeIn";
+import { Reveal } from "@/components/Reveal";
 import {
   getCaseStudy,
   getCaseStudyHero,
@@ -18,6 +19,33 @@ import { RESPONSE_TIME_TEXT } from "@/lib/site-config";
 type CaseStudyPageProps = {
   params: Promise<{ slug: string }>;
 };
+
+function AmbientBackdrop({
+  src,
+  className = "",
+}: {
+  src: string;
+  className?: string;
+}) {
+  if (!src) return null;
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${className}`}
+    >
+      <div
+        className="absolute inset-[-20%] bg-cover bg-center"
+        style={{
+          backgroundImage: `url("${src}")`,
+          filter: "blur(80px)",
+          opacity: 0.1,
+        }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-[var(--bg)] via-transparent to-[var(--bg)]" />
+    </div>
+  );
+}
 
 export function generateStaticParams() {
   const studies =
@@ -113,54 +141,71 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <header className="relative isolate h-[70vh] min-h-[520px] w-full overflow-hidden">
-        {hero.src ? (
-          <Image
-            src={hero.src}
-            alt={hero.alt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-        ) : (
-          <div className="absolute inset-0 bg-gradient-to-br from-[#2A2A2D] to-[#1C1C1E]" />
-        )}
+      <header className="relative isolate w-full overflow-hidden bg-[var(--bg)]">
+        <AmbientBackdrop src={hero.src} />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1E] via-[#1C1C1E]/35 to-transparent" />
+        <div className="relative h-[82vh] min-h-[560px] w-full">
+          <div className="absolute inset-x-0 bottom-[6vh] top-[6vh] overflow-hidden">
+            {hero.src ? (
+              <Image
+                src={hero.src}
+                alt={hero.alt}
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover"
+              />
+            ) : (
+              <div className="absolute inset-0 bg-gradient-to-br from-[#2A2A2D] to-[#1C1C1E]" />
+            )}
 
-        {hero.isPlaceholder ? (
-          <div className="absolute left-5 top-24 z-10 max-w-xs sm:left-8">
-            <PlaceholderNote
-              value={PLACEHOLDER}
-              source="content/case-studies.json"
-            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg)] via-[var(--bg)]/30 to-transparent" />
           </div>
-        ) : null}
 
-        <div className="absolute inset-x-0 bottom-0 z-10">
-          <div className="mx-auto w-full max-w-6xl px-5 pb-10 sm:px-8 sm:pb-14">
-            <p className="text-[10px] font-medium uppercase tracking-[0.35em] text-[#E53935]">
-              Case study
-            </p>
-            <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[1.03] tracking-tight text-[#EDEDED] sm:text-7xl">
-              {study.title}
-            </h1>
-            <p className="mt-5 text-[10px] font-medium uppercase tracking-[0.3em] text-[#EDEDED]/70">
-              {study.client} &middot; {study.year}
-            </p>
-            {study.tags.length > 0 ? (
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {study.tags.map((tag) => (
-                  <li
-                    key={tag}
-                    className="rounded-full border border-white/10 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[#9A9A9F]"
-                  >
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+          {hero.isPlaceholder ? (
+            <div className="absolute left-5 top-24 z-20 max-w-xs sm:left-8">
+              <PlaceholderNote
+                value={PLACEHOLDER}
+                source="content/case-studies.json"
+              />
+            </div>
+          ) : null}
+
+          <div className="absolute inset-x-0 bottom-[6vh] z-10">
+            <div className="mx-auto w-full max-w-6xl px-5 pb-10 sm:px-8 sm:pb-14">
+              <p className="label-caps accent">Case study</p>
+
+              <div className="mt-4 max-w-5xl">
+                <Reveal variant="lines">
+                  <h1 className="font-display text-5xl leading-[1.03] tracking-tight text-[var(--text)] sm:text-7xl lg:text-8xl">
+                    {study.title}
+                  </h1>
+                </Reveal>
+              </div>
+
+              <div className="mt-6 flex items-center gap-4">
+                <span
+                  aria-hidden="true"
+                  className="h-px w-10 bg-[var(--accent)]"
+                />
+                <p className="label-caps">
+                  {study.client} &middot; {study.year}
+                </p>
+              </div>
+
+              {study.tags.length > 0 ? (
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {study.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="rounded-full border border-[var(--hairline)] px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[var(--text-faint)]"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
           </div>
         </div>
       </header>
@@ -178,12 +223,13 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         ) : null}
 
         <FadeIn>
-          <section className="grid gap-10 border-b border-white/5 py-16 md:grid-cols-2 md:gap-16 md:py-24">
+          <section className="grid gap-10 border-b border-[var(--hairline)] py-16 md:grid-cols-2 md:gap-16 md:py-24">
             <div>
-              <h2 className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#E53935]">
-                The brief
-              </h2>
-              <div className="mt-5 text-base leading-8 text-[#EDEDED]/85">
+              <div className="flex items-baseline gap-3">
+                <span className="section-index">01</span>
+                <h2 className="label-caps">The brief</h2>
+              </div>
+              <div className="mt-5 text-base leading-8 text-[var(--text-muted)]">
                 <p>{study.brief}</p>
                 <PlaceholderNote
                   value={study.brief}
@@ -193,10 +239,11 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             </div>
 
             <div>
-              <h2 className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#E53935]">
-                The approach
-              </h2>
-              <div className="mt-5 text-base leading-8 text-[#EDEDED]/85">
+              <div className="flex items-baseline gap-3">
+                <span className="section-index">02</span>
+                <h2 className="label-caps">The approach</h2>
+              </div>
+              <div className="mt-5 text-base leading-8 text-[var(--text-muted)]">
                 <p>{study.approach}</p>
                 <PlaceholderNote
                   value={study.approach}
@@ -208,12 +255,15 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         </FadeIn>
 
         <FadeIn>
-          <section className="py-16 md:py-24">
+          <section className="relative isolate overflow-hidden py-16 md:py-24">
+            <AmbientBackdrop src={hero.src} />
+
             <div className="max-w-2xl">
-              <h2 className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#E53935]">
-                The feeling
-              </h2>
-              <div className="mt-5 text-base leading-8 text-[#EDEDED]/85">
+              <div className="flex items-baseline gap-3">
+                <span className="section-index">03</span>
+                <h2 className="label-caps">The feeling</h2>
+              </div>
+              <div className="mt-5 text-base leading-8 text-[var(--text-muted)]">
                 <p>{study.feelingIntro}</p>
                 <PlaceholderNote
                   value={study.feelingIntro}
@@ -228,34 +278,41 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
         {study.pullQuote ? (
           <FadeIn>
-            <section className="border-y border-white/5 py-20 md:py-28">
-              <blockquote className="mx-auto max-w-4xl text-center font-display text-3xl italic leading-[1.25] tracking-tight text-[#EDEDED] sm:text-5xl">
-                &ldquo;{study.pullQuote.text}&rdquo;
-              </blockquote>
-              <p className="mt-6 text-center text-[10px] uppercase tracking-[0.3em] text-[#6E6E73]">
-                {study.pullQuote.attribution}
-              </p>
-              <div className="mx-auto mt-6 max-w-md">
-                <PlaceholderNote
-                  value={study.pullQuote.text}
-                  source="content/case-studies.json"
+            <section className="py-24 md:py-36">
+              <div className="mx-auto max-w-5xl text-center">
+                <span
+                  aria-hidden="true"
+                  className="mx-auto block h-px w-16 bg-[var(--accent)]"
                 />
-                <PlaceholderNote
-                  value={study.pullQuote.attribution}
-                  source="content/case-studies.json"
-                />
+                <blockquote className="mt-10 font-display text-4xl italic leading-[1.12] tracking-tight text-[var(--text)] sm:text-6xl lg:text-7xl">
+                  &ldquo;{study.pullQuote.text}&rdquo;
+                </blockquote>
+                <p className="label-caps mt-8">
+                  {study.pullQuote.attribution}
+                </p>
+                <div className="mx-auto mt-6 max-w-md">
+                  <PlaceholderNote
+                    value={study.pullQuote.text}
+                    source="content/case-studies.json"
+                  />
+                  <PlaceholderNote
+                    value={study.pullQuote.attribution}
+                    source="content/case-studies.json"
+                  />
+                </div>
               </div>
             </section>
           </FadeIn>
         ) : null}
 
         <FadeIn>
-          <section className="grid gap-12 border-b border-white/5 py-16 md:grid-cols-2 md:gap-16 md:py-24">
+          <section className="grid gap-12 border-b border-[var(--hairline)] py-16 md:grid-cols-2 md:gap-16 md:py-24">
             <div>
-              <h2 className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#E53935]">
-                The result
-              </h2>
-              <div className="mt-5 text-base leading-8 text-[#EDEDED]/85">
+              <div className="flex items-baseline gap-3">
+                <span className="section-index">04</span>
+                <h2 className="label-caps">The result</h2>
+              </div>
+              <div className="mt-5 text-base leading-8 text-[var(--text-muted)]">
                 <p>{study.result}</p>
                 <PlaceholderNote
                   value={study.result}
@@ -265,11 +322,11 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             </div>
 
             {study.clientQuote ? (
-              <figure className="border-l border-[#E53935]/60 pl-6 sm:pl-8">
-                <blockquote className="font-display text-2xl leading-snug text-[#EDEDED] sm:text-3xl">
+              <figure className="border-l border-[var(--accent)]/60 pl-6 sm:pl-8">
+                <blockquote className="font-display text-xl italic leading-snug text-[var(--text-muted)] sm:text-2xl">
                   &ldquo;{study.clientQuote.text}&rdquo;
                 </blockquote>
-                <figcaption className="mt-5 text-[10px] uppercase tracking-[0.28em] text-[#6E6E73]">
+                <figcaption className="label-caps mt-5">
                   {study.clientQuote.name} &middot; {study.clientQuote.role}
                 </figcaption>
                 <PlaceholderNote
@@ -291,69 +348,65 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
         <FadeIn>
           <section className="py-16 text-center md:py-24">
-            <p className="mx-auto max-w-3xl font-display text-4xl leading-tight tracking-tight text-[#EDEDED] sm:text-5xl">
+            <p className="mx-auto max-w-3xl font-display text-4xl leading-tight tracking-tight text-[var(--text)] sm:text-5xl">
               Planning something like this? Let&apos;s talk.
             </p>
-            <Link
-              href="/custom-order"
-              className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-[#EDEDED] px-8 text-[10px] font-medium uppercase tracking-[0.24em] text-[#1C1C1E] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E53935] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C1C1E]"
-            >
+            <Link href="/custom-order" className="btn-primary mt-8">
               Start a conversation
             </Link>
-            <p className="mt-4 text-xs text-[#6E6E73]">
+            <p className="mt-4 text-xs text-[var(--text-faint)]">
               No obligation. Said replies personally within {RESPONSE_TIME_TEXT}.
             </p>
           </section>
         </FadeIn>
-
-        {nextStudy && nextHero ? (
-          <FadeIn>
-            <nav aria-label="Next story" className="border-t border-white/10 pt-12">
-              <p className="text-[10px] uppercase tracking-[0.3em] text-[#6E6E73]">
-                Next story
-              </p>
-              <Link
-                href={`/work/${nextStudy.slug}`}
-                className="group mt-5 grid gap-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E53935] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C1C1E] sm:grid-cols-[240px_minmax(0,1fr)] sm:items-center"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-white/5 bg-[#242426]">
-                  {nextHero.src ? (
-                    <Image
-                      src={nextHero.src}
-                      alt={nextHero.alt}
-                      fill
-                      sizes="(min-width: 640px) 240px, 100vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <span className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#2A2A2D] to-[#1C1C1E] text-[10px] uppercase tracking-[0.3em] text-[#6E6E73]">
-                      Image
-                    </span>
-                  )}
-                </div>
-
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.28em] text-[#E53935]">
-                    {nextStudy.client} &middot; {nextStudy.year}
-                  </p>
-                  <p className="mt-2 font-display text-3xl tracking-tight text-[#EDEDED] sm:text-4xl">
-                    {nextStudy.title}
-                  </p>
-                  <span className="mt-3 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#9A9A9F] transition-colors group-hover:text-[#EDEDED]">
-                    Read the story
-                    <span
-                      aria-hidden="true"
-                      className="transition-transform duration-300 group-hover:translate-x-1"
-                    >
-                      &rarr;
-                    </span>
-                  </span>
-                </div>
-              </Link>
-            </nav>
-          </FadeIn>
-        ) : null}
       </article>
+
+      {nextStudy && nextHero ? (
+        <FadeIn>
+          <section
+            aria-label="Next story"
+            className="relative isolate w-full overflow-hidden border-t border-[var(--hairline)]"
+          >
+            <Link
+              href={`/work/${nextStudy.slug}`}
+              className="group relative block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
+            >
+              <div aria-hidden="true" className="absolute inset-0 -z-10">
+                {nextHero.src ? (
+                  <Image
+                    src={nextHero.src}
+                    alt=""
+                    fill
+                    sizes="100vw"
+                    className="object-cover opacity-25 transition-opacity duration-700 ease-out group-hover:opacity-55"
+                  />
+                ) : null}
+                <div className="absolute inset-0 bg-[#1C1C1E]/55" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1E] via-[#1C1C1E]/40 to-[#1C1C1E]/80" />
+              </div>
+
+              <div className="mx-auto flex w-full max-w-6xl flex-col items-center px-5 py-28 text-center sm:px-8 sm:py-40">
+                <p className="label-caps">Next story</p>
+                <p className="mt-6 font-display text-5xl leading-[1.02] tracking-tight text-[var(--text)] sm:text-7xl">
+                  {nextStudy.title}
+                </p>
+                <p className="label-caps mt-5">
+                  {nextStudy.client} &middot; {nextStudy.year}
+                </p>
+                <span className="mt-8 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[var(--text-muted)] transition-colors group-hover:text-[var(--text)]">
+                  Read the story
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    &rarr;
+                  </span>
+                </span>
+              </div>
+            </Link>
+          </section>
+        </FadeIn>
+      ) : null}
     </>
   );
 }
