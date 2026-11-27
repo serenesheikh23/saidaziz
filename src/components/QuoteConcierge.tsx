@@ -420,6 +420,48 @@ export default function QuoteConcierge({
       />
       <input type="hidden" name="photoSlug" value={values.photoSlug} />
       <input type="hidden" name="photoTitle" value={values.photoTitle} />
+      {step === QUOTE_STEP_COUNT && (
+        <input
+          type="hidden"
+          name="projectType"
+          value={values.projectType}
+        />
+      )}
+      {step === QUOTE_STEP_COUNT && (
+        <input
+          type="hidden"
+          name="eventDate"
+          value={values.eventDate}
+        />
+      )}
+      {step === QUOTE_STEP_COUNT && (
+        <input
+          type="hidden"
+          name="location"
+          value={values.location}
+        />
+      )}
+      {step === QUOTE_STEP_COUNT && (
+        <input
+          type="hidden"
+          name="groupSize"
+          value={values.groupSize}
+        />
+      )}
+      {step === QUOTE_STEP_COUNT && (
+        <input
+          type="hidden"
+          name="feeling"
+          value={values.feeling}
+        />
+      )}
+      {step === QUOTE_STEP_COUNT && (
+        <input
+          type="hidden"
+          name="investment"
+          value={values.investment}
+        />
+      )}
       <input
         ref={startedAtRef}
         type="hidden"
