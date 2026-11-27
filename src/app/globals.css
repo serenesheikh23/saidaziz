@@ -441,8 +441,16 @@ select:focus-visible {
   font-size: 0.875rem;
   margin: 1rem 0;
 }
-/* svh with vh fallback for older browsers */
+/* svh with vh fallback for older browsers. Mobile keeps a shorter hero so
+   the headline sits near the top instead of floating in empty space. */
 .hero-full {
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: 75vh;
+  min-height: 75svh;
+}
+
+@media (min-width: 640px) {
+  .hero-full {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
 }

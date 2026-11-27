@@ -45,15 +45,20 @@ export async function sendEmail({
         "[email] Resend rejected the message",
         JSON.stringify({ from, to, subject, error })
       );
-      return { ok: false, error: "Could not send email." };
+      const message =
+        typeof error === "object" && error !== null && "message" in error
+          ? String(error.message)
+          : JSON.stringify(error);
+      return { ok: false, error: `Email delivery failed: ${message}` };
     }
 
     return { ok: true };
   } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
     console.error(
       "[email] Unexpected send failure",
-      JSON.stringify({ to, subject, error: err instanceof Error ? err.message : String(err) })
+      JSON.stringify({ to, subject, error: message })
     );
-    return { ok: false, error: "Could not send email." };
+    return { ok: false, error: `Email delivery failed: ${message}` };
   }
 }

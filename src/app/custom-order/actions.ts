@@ -286,7 +286,7 @@ export async function saveQuoteAction(
   if (!adminResult.ok) {
     return {
       success: false,
-      error: "Your request could not be sent just now. Please try again.",
+      error: adminResult.error,
     };
   }
 

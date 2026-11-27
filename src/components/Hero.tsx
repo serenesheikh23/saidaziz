@@ -82,7 +82,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="hero-full relative isolate flex w-full items-center overflow-hidden bg-[#1C1C1E] sm:items-end"
+      className="hero-full relative isolate flex w-full min-h-[75svh] items-start overflow-hidden bg-[#1C1C1E] pt-28 pb-14 sm:min-h-[100svh] sm:items-end sm:pt-32 sm:pb-24"
     >
       <div
         className="absolute inset-0 -z-10 overflow-hidden reduced-motion"
@@ -144,7 +144,7 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#1C1C1E]/85 via-[#1C1C1E]/25 to-transparent" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-16 pt-28 text-center sm:px-8 sm:pb-24 sm:pt-32 sm:text-left">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 text-center sm:px-8 sm:text-left">
         <div className="max-w-3xl">
           <div className="hero-enter">
             <h1 className="font-display text-5xl leading-[0.95] tracking-[-0.035em] text-[#EDEDED] sm:text-6xl md:text-7xl lg:text-8xl">

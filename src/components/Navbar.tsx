@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { createPortal } from "react-dom";
 
 const LINKS = [
   { href: "/", label: "Home" },
@@ -52,8 +52,9 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+    <>
+      <header
+        className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         scrolled
           ? "border-b border-[var(--hairline)] bg-[rgba(28,28,30,0.80)] backdrop-blur-md"
           : "border-b border-transparent bg-transparent"
@@ -113,82 +114,73 @@ export default function Navbar() {
         </button>
       </div>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.button
-            key="overlay"
-            type="button"
-            aria-label="Close menu"
-            onClick={() => setOpen(false)}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className={`fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden ${focusRing}`}
-          />
-        ) : null}
+      </header>
 
-{open ? (
-  <div
-    aria-label="Mobile menu"
-    role="dialog"
-    aria-modal="true"
-    className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#1C1C1E] p-6"
-  >
-    <button
-      aria-label="Close menu"
-      onClick={() => setOpen(false)}
-      className="absolute top-4 right-4 text-2xl text-text-faint hover:text-close focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-[var(--bg)]"
-    >
-      {"\u00D7"}
-    </button>
-
-    <div className="flex flex-col items-center gap-8">
-      {/* Navigation links with section-index numbers */}
-      <div className="flex flex-col gap-4">
-        {LINKS.map((link) => {
-          const active = isActive(pathname, link.href);
-          const index = LINKS.indexOf(link) + 1;
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              aria-label={link.label}
-              className={`font-display text-5xl tracking-tight text-text transition-colors ${
-                active ? "text-accent" : "text-text-faint"
-              } pt-8`}
+      {open && typeof document !== "undefined"
+        ? createPortal(
+            <div
+              aria-label="Mobile menu"
+              role="dialog"
+              aria-modal="true"
+              className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#1C1C1E] p-6"
             >
-              <span className="section-index">{index.toString().padStart(2, "0")}</span>
-              {link.label}
-            </Link>
-          );
-        })}
-      </div>
+              <button
+                aria-label="Close menu"
+                onClick={() => setOpen(false)}
+                className="absolute top-4 right-4 text-2xl text-text-faint hover:text-close focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-[var(--bg)]"
+              >
+                {"\u00D7"}
+              </button>
 
-      {/* Contact information */}
-      <div className="mt-8 text-center">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-text-faint">
-          Said Aziz Photography
-        </p>
-        <p className="mt-2 text-base leading-6 text-text">
-          aziz.perspectives@gmail.com · +1 778-322-6565
-        </p>
-        <div className="mt-4">
-          <a
-            href="https://instagram.com/saidazizphoto"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block text-[10px] uppercase tracking-[0.3em] text-text-faint hover:text-close"
-          >
-            Instagram
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-) : null}
-      </AnimatePresence>
-    </header>
+              <div className="flex flex-col items-center gap-8">
+                {/* Navigation links with section-index numbers */}
+                <div className="flex flex-col gap-4">
+                  {LINKS.map((link) => {
+                    const active = isActive(pathname, link.href);
+                    const index = LINKS.indexOf(link) + 1;
+                    return (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setOpen(false)}
+                        aria-label={link.label}
+                        className={`font-display text-5xl tracking-tight text-text transition-colors ${
+                          active ? "text-accent" : "text-text-faint"
+                        } pt-8`}
+                      >
+                        <span className="section-index">
+                          {index.toString().padStart(2, "0")}
+                        </span>
+                        {link.label}
+                      </Link>
+                    );
+                  })}
+                </div>
+
+                {/* Contact information */}
+                <div className="mt-8 text-center">
+                  <p className="text-[10px] uppercase tracking-[0.3em] text-text-faint">
+                    Said Aziz Photography
+                  </p>
+                  <p className="mt-2 text-base leading-6 text-text">
+                    aziz.perspectives@gmail.com · +1 778-322-6565
+                  </p>
+                  <div className="mt-4">
+                    <a
+                      href="https://instagram.com/saidazizphoto"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block text-[10px] uppercase tracking-[0.3em] text-text-faint hover:text-close"
+                    >
+                      Instagram
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>,
+            document.body
+          )
+        : null}
+    </>
   );
 }
