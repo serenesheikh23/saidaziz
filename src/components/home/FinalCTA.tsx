@@ -21,6 +21,7 @@ export default function FinalCTA({
         className="mx-auto w-full max-w-7xl px-5 py-28 sm:px-8 sm:py-36 lg:py-48 text-center"
       >
         <div className="max-w-3xl mx-auto">
+          <div className="mx-auto mb-8 h-px w-16 bg-[var(--accent)]" aria-hidden="true" />
           <h2 className="font-display text-5xl leading-[1.05] tracking-tight text-[var(--text)] sm:text-6xl md:text-7xl xl:text-8xl mx-auto">
             {headline}
           </h2>
