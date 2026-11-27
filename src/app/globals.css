@@ -146,7 +146,7 @@ h3 {
 
 .body,
 p {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(1rem, 1.5vw, 1.25rem);
   line-height: clamp(1.4, 1.5, 1.6);
   color: var(--text);

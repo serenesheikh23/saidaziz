@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { Reveal } from "@/components/Reveal";
 import Link from "next/link";
 import {
   HERO_IMAGE_ALT,
@@ -147,11 +146,11 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-16 pt-32 text-center sm:px-8 sm:pb-24 sm:text-left">
         <div className="max-w-3xl">
-          <Reveal variant="lines">
+          <div className="hero-enter">
             <h1 className="font-display text-5xl leading-[0.95] tracking-[-0.035em] text-[#EDEDED] sm:text-6xl md:text-7xl lg:text-8xl">
               Photographs that remember how <span className="italic-accent">felt</span>.
             </h1>
-          </Reveal>
+          </div>
           <p className="hero-enter hero-enter-2 mx-auto mt-6 max-w-[36rem] text-base leading-7 text-[#EDEDED]/70 sm:mx-0 sm:text-lg sm:leading-8">
             Said Aziz is an NYIP-certified professional photographer capturing
             events, portraits, and stories across Metro Vancouver, with the
