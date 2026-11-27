@@ -56,6 +56,7 @@ export default function FullScreenViewer({
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const goPrevious = useCallback(() => {
     setIndex((current) =>
@@ -137,6 +138,21 @@ export default function FullScreenViewer({
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [goNext, goPrevious, onClose]);
+
+  useEffect(() => {
+    const activeThumb = thumbRefs.current[index];
+    if (!activeThumb) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    activeThumb.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+  }, [index]);
 
   function handleTouchStart(event: TouchEvent<HTMLDivElement>) {
     const touch = event.touches[0];
@@ -245,6 +261,51 @@ export default function FullScreenViewer({
         >
           <ArrowIcon direction="right" />
         </button>
+      </div>
+
+      <div
+        role="tablist"
+        aria-label="Photo thumbnails"
+        className="viewer-filmstrip relative z-10 flex gap-2 overflow-x-auto px-5 py-3 sm:px-8"
+      >
+        {images.map((thumb, thumbIndex) => {
+          const active = thumbIndex === index;
+          const eager = Math.abs(thumbIndex - index) <= 1;
+
+          return (
+            <button
+              key={thumb.id}
+              ref={(element) => {
+                thumbRefs.current[thumbIndex] = element;
+              }}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              aria-label={`Photo ${thumbIndex + 1}`}
+              onClick={() => setIndex(thumbIndex)}
+              className={`relative h-16 w-16 shrink-0 overflow-hidden border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+                active
+                  ? "border-[var(--accent)]"
+                  : "border-[var(--hairline)]"
+              }`}
+            >
+              <Image
+                src={thumb.src}
+                alt=""
+                fill
+                sizes="64px"
+                loading={eager ? "eager" : "lazy"}
+                className="object-cover"
+              />
+              {active ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-0.5 bg-[var(--accent)]"
+                />
+              ) : null}
+            </button>
+          );
+        })}
       </div>
 
       <div className="relative z-10 flex items-end justify-between gap-6 px-5 py-5 sm:px-8">
