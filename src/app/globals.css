@@ -259,6 +259,30 @@ small {
 }
 
 /* =========================
+   Full-screen viewer filmstrip
+   ========================= */
+.viewer-filmstrip {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline-strong) transparent;
+}
+.viewer-filmstrip::-webkit-scrollbar {
+  height: 4px;
+}
+.viewer-filmstrip::-webkit-scrollbar-track {
+  background: transparent;
+}
+.viewer-filmstrip::-webkit-scrollbar-thumb {
+  background-color: var(--hairline-strong);
+  border-radius: 999px;
+}
+
+@media (max-height: 519px) {
+  .viewer-filmstrip {
+    display: none;
+  }
+}
+
+/* =========================
    Smooth-scroll with prefers-reduced-motion
    ========================= */
 @media (prefers-reduced-motion: reduce) {
