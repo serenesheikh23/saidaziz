@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { Fragment } from "react";
 import { readSiteCopy } from "@/lib/site-copy";
 import { isPlaceholder, PlaceholderNote } from "@/lib/placeholder";
 import { FadeIn } from "@/components/FadeIn";
@@ -87,10 +88,19 @@ export default function AboutPage() {
       {/* Opening belief with italic-accent on strong word */}
       <FadeIn>
         <p className="mt-12 text-lg leading-relaxed">
-          {copy.about.openingBelief.replace(
-            strongWord,
-            <span className="italic-accent">{strongWord}</span>
-          )}
+          {strongWord
+            ? copy.about.openingBelief
+                .split(new RegExp(`(${strongWord})`, "i"))
+                .map((part, i) =>
+                  part.toLowerCase() === strongWord.toLowerCase() ? (
+                    <span key={i} className="italic-accent">
+                      {part}
+                    </span>
+                  ) : (
+                    <Fragment key={i}>{part}</Fragment>
+                  )
+                )
+            : copy.about.openingBelief}
         </p>
       </FadeIn>
 
