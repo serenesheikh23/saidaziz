@@ -73,10 +73,10 @@ function Reel({ photos }: ReelProps) {
   return (
     <div
       ref={containerRef}
-      className="reel region overflow-x-auto scrollbar-hidden scroll-thin scrollbehavior-auto space-x-2 pt-2 pb-2"
+      className="reel region overflow-x-auto snap-x snap-mandatory scrollbar-hidden scroll-thin scrollbehavior-auto space-x-2 pt-2 pb-2"
       aria-label="Selected work"
     >
-      <div className="flex snap-center snap-mandatory scroll-momentum" style={{ transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)" }}>
+      <div className="flex scroll-momentum" style={{ transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)" }}>
         {photos.map((photo, i) => (
           <div
             key={i}

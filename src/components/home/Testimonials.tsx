@@ -43,13 +43,14 @@ export default function Testimonials({ quotes }: TestimonialsProps) {
 
             return (
               <article key={index} className="flex flex-col gap-4">
-                <blockquote className="text-xl leading-snug text-[var(--text)]">
+                <blockquote className="font-display italic text-2xl leading-snug text-[var(--text)] sm:text-3xl">
                   {isPlaceholderQuote ? (
                     <PlaceholderNote value={quote.quote} fallback="testimonial quote" />
                   ) : (
                     <p className="border-l-2 border-[var(--accent)] pl-4">
-                      " {quote.quote} "
-                      <span className="text-[var(--accent)]">\u201d</span>
+                      <span className="text-[var(--accent)]" aria-hidden="true">&ldquo;</span>
+                      {" "}{quote.quote}{" "}
+                      <span className="text-[var(--accent)]" aria-hidden="true">&rdquo;</span>
                     </p>
                   )}
                 </blockquote>
