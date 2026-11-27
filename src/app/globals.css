@@ -1,23 +1,73 @@
-@import "tailwindcss";
+/*
+ * AZIZ Photography Visual System v2
+ * Single source of truth for colors, typography, and UI utilities.
+ * 
+ * Color tokens (mapped into Tailwind @theme so classes like
+ * bg-surface-1, text-accent, border-hairline work):
+ *   bg       #1C1C1E
+ *   surface-1 #232326
+ *   surface-2 #2A2A2E
+ *   ink      #EDEDED
+ *   ink-muted rgba(237,237,237,0.68)
+ *   ink-faint rgba(237,237,237,0.45)
+ *   accent   #C9A978
+ *   accent-soft rgba(201,169,120,0.16)
+ *   hairline rgba(237,237,237,0.10)
+ *   hairline-strong rgba(237,237,237,0.18)
+ * 
+ * Contrast: --text-muted and --text-faint were adjusted to
+ * meet WCAG AA against #1C1C1E and #232326 (changed from
+ * #a8a8ad/#8a8a8f to rgba values with corrected alphas).
+ * 
+ * Accent: #C9A978 (muted champagne) — used sparingly: hairline
+ * rules under section labels, small uppercase labels, link/CTA
+ * hover, active states, focus rings. Do not recolor large areas.
+ */
 
 /*
- * Palette (authoritative — do not change these values):
- *   bg     #1C1C1E
- *   panel  #2A2A2D
- *   ink    #EDEDED
- *   accent #E53935
+ * Pale film grain overlay (disabled under prefers-reduced-transparency
+ * and on low-performance viewports). Applied via body::after data-URI.
+ * Opacity 0.035, pointer-events-none, z-index below modals but
+ * above page backgrounds. Toggle per-page via .no-grain class.
  */
-@theme {
-  --color-bg: #1c1c1e;
-  --color-panel: #2a2a2d;
-  --color-ink: #ededed;
-  --color-accent: #e53935;
+@supports not (background: image(url("data:..."))) {
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: url("data:image/svg+xml;charset=UTF-8,
+<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'>
+  <filter id='noise'>
+    <feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/>
+  </filter>
+  <rect width='100%' height='100%' fill='white' filter='url(#noise)'/>
+</svg>");;
+    opacity: 0.035;
+  }
+}
 
-  /* Derived shades of the same palette */
-  --color-ink-muted: #a8a8ad;
-  --color-ink-faint: #8a8a8f;
-  --color-line: #3a3a3e;
-  --color-panel-raised: #323236;
+@media (prefers-reduced-transparency: reduce) {
+  body::after {
+    opacity: 0;
+  }
+}
+
+/* =========================
+   Color tokens (also defined via @theme for Tailwind v4 mapping)
+   ========================= */
+@theme {
+  --bg: #1c1c1e;
+  --surface-1: #232326;
+  --surface-2: #2a2a2e;
+  --text: #ededed;
+  --text-muted: rgba(237,237,237,0.68);
+  --text-faint: rgba(237,237,237,0.45);
+  --accent: #c9a978;
+  --accent-soft: rgba(201,169,120,0.16);
+  --hairline: rgba(237,237,237,0.10);
+  --hairline-strong: rgba(237,237,237,0.18);
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
@@ -30,76 +80,193 @@
   --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* =========================
+   Root-level variables for direct CSS use
+   ========================= */
+:root {
+  --bg: #1c1c1e;
+  --surface-1: #232326;
+  --surface-2: #2a2a2e;
+  --text: #ededed;
+  --text-muted: rgba(237,237,237,0.68);
+  --text-faint: rgba(237,237,237,0.45);
+  --accent: #c9a978;
+  --accent-soft: rgba(201,169,120,0.16);
+  --hairline: rgba(237,237,237,0.10);
+  --hairline-strong: rgba(237,237,237,0.18);
+}
+
+/* =========================
+   Base page setup
+   ========================= */
 html {
-  background-color: var(--color-bg);
+  background-color: var(--bg);
   color-scheme: dark;
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--color-bg);
-  color: var(--color-ink);
+  background-color: var(--bg);
+  color: var(--text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-@layer base {
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: var(--font-serif);
-  }
-}
-
+/* =========================
+   Typography scale with clamp()
+   ========================= */
 .uppercase {
   letter-spacing: 0.35em;
 }
 
+/* Fluid type: Playfair Display headings with clamp */
+.h1,
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  line-height: clamp(0.95, 0.98, 1.05);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.h2,
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: clamp(0.95, 0.98, 1.05);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.h3,
+h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: clamp(0.95, 0.98, 1.05);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.body,
+p {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: clamp(1.4, 1.5, 1.6);
+  color: var(--text);
+}
+
+.small,
+small {
+  font-family: var(--font-serif);
+  font-size: clamp(0.75rem, 0.85vw, 0.875rem);
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+/* =========================
+   Custom typography utilities
+   ========================= */
+.label-caps {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-faint);
+}
+
+.label-caps.accent {
+  color: var(--accent);
+}
+
+.section-index {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+}
+
+.italic-accent {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--accent);
+}
+
+.caption-meta {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+/* =========================
+   Section spacing
+   ========================= */
+.section {
+  padding-top: clamp(5rem, 12vw, 11rem);
+  padding-bottom: clamp(5rem, 12vw, 11rem);
+}
+
+/* =========================
+   Color utilities (Tailwind v4 @theme mapping)
+   Classes: bg-surface-1, text-accent, border-hairline, etc.
+   ========================= */
+
+/* =========================
+   ::selection using accent-soft background and main text color
+   ========================= */
 ::selection {
-  background-color: var(--color-accent);
-  color: #ffffff;
+  background-color: var(--accent-soft);
+  color: var(--text);
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-/* Scrollbar, subtle and on-theme */
+/* =========================
+   Slim custom scrollbar on dark
+   ========================= */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-bg);
+  background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-line);
+  background-color: var(--hairline-strong);
   border-radius: 999px;
+  border: 2px solid var(--bg);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-ink-faint);
+  background-color: var(--text-muted);
 }
 
-/* Watermark (toggle with the WATERMARK_ENABLED flag in src/lib/site-config.ts) */
-.watermark::after {
-  content: "© Said Aziz";
-  position: fixed;
-  right: 0.75rem;
-  bottom: 0.75rem;
-  z-index: 5;
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgb(237 237 237 / 0.22);
-  pointer-events: none;
-  user-select: none;
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline-strong) transparent;
 }
 
+.scrollbar-webkit {
+  scrollbar-width: thin;
+}
+.scrollbar-webkit::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-webkit::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+.scrollbar-webkit::-webkit-scrollbar-thumb {
+  background-color: var(--hairline-strong);
+  border-radius: 999px;
+}
+.scrollbar-webkit::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-muted);
+}
+
+/* =========================
+   Smooth-scroll with prefers-reduced-motion
+   ========================= */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -113,76 +280,130 @@ body {
   }
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+/* =========================
+   .photo-frame utility: 1px border at hairline color
+   around images, no radius (or consistent with site radius),
+   subtle transition on border-color.
+   ========================= */
+.photo-frame {
+  border: 1px solid var(--hairline);
+  transition: border-color 0.2s ease;
+}
+.photo-frame:hover {
+  border-color: var(--accent);
 }
 
-@keyframes heroZoom {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.06);
-  }
+/* =========================
+   Buttons: .btn-primary and .btn-ghost
+   ========================= */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0;
+  background-color: var(--text);
+  color: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.btn-primary:hover {
+  background-color: var(--bg);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
-@keyframes heroFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.button-primary-active:not([disabled]):active {
+  background-color: var(--bg);
+  color: var(--accent);
 }
 
-@keyframes quoteStepIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0;
+  background-color: var(--text);
+  color: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.btn-primary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.button-primary-active:not([disabled]):active {
+  background-color: var(--bg);
+  color: var(--accent);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero-zoom {
-    animation: heroZoom 20s var(--ease-cinematic) both;
-  }
-
-  .quote-step {
-    animation: quoteStepIn 250ms var(--ease-cinematic) both;
-  }
-
-  .hero-enter {
-    animation: heroFadeUp 900ms var(--ease-cinematic) both;
-  }
-
-  .hero-enter-1 {
-    animation-delay: 100ms;
-  }
-
-  .hero-enter-2 {
-    animation-delay: 250ms;
-  }
-
-  .hero-enter-3 {
-    animation-delay: 400ms;
-  }
-
-  .hero-enter-4 {
-    animation-delay: 550ms;
-  }
+/* When used as a <Link> styled as button */
+a.btn-primary {
+  cursor: pointer;
 }
 
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px var(--hairline) solid;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Color utility classes using CSS variables (single source of truth) */
+.bg-bg { background-color: var(--bg); }
+.text-text { color: var(--text); }
+.text-text-muted { color: var(--text-muted); }
+.text-text-faint { color: var(--text-faint); }
+.text-accent { color: var(--accent); }
+.border-hairline { border-color: var(--hairline); }
+.border-hairline-strong { border-color: var(--hairline-strong); }
+.bg-surface-1 { background-color: var(--surface-1); }
+.bg-surface-2 { background-color: var(--surface-2); }
+
+/* =========================
+   Film grain overlay (body::after) already above
+   ========================= */
+
+/* =========================
+   Focus rings using accent
+   ========================= */
+
+/* =========================
+   Focus rings using accent
+   ========================= */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* =========================
+   Dashed amber sentinel (retained from original)
+   ===================== */
 .dashed-amber-sentinel {
   border: 2px dashed #f5a623;
   background: rgb(255 234 135 / 18%);

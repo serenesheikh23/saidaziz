@@ -64,7 +64,7 @@ function GalleryFigure({
         onClick={() => onOpen(index)}
         disabled={!clickable}
         aria-label={clickable ? `Open ${image.alt} full screen` : undefined}
-        className={`relative block w-full overflow-hidden rounded-sm border border-white/5 bg-[#242426] ${className} ${
+        className={`relative block w-full overflow-hidden rounded-sm border border-[var(--hairline)] bg-[var(--surface-1)] ${className} ${
           clickable ? "cursor-zoom-in" : "cursor-default"
         }`}
       >
@@ -77,15 +77,16 @@ function GalleryFigure({
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
           />
         ) : (
-          <span className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#2A2A2D] to-[#1C1C1E] text-[10px] uppercase tracking-[0.3em] text-[#6E6E73]">
+          <span className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--surface-2)] to-[var(--bg)] text-[10px] uppercase tracking-[0.3em] text-[var(--text-faint)]">
             Image
           </span>
         )}
       </button>
 
       {image.caption && !image.isPlaceholder ? (
-        <figcaption className="mt-3 text-xs leading-5 text-[#6E6E73]">
+        <figcaption className="mt-3 text-xs leading-5 text-[var(--text-muted)]">
           {image.caption}
+          <span className="section-index ml-2">{" "}{String(index + 1).padStart(2, "0")}</span>
         </figcaption>
       ) : null}
 

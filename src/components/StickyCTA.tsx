@@ -99,7 +99,7 @@ export default function StickyCTA() {
         <Link
           href="/custom-order"
           tabIndex={visible ? 0 : -1}
-          className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#EDEDED] px-6 text-[10px] font-medium uppercase tracking-[0.22em] text-[#1C1C1E] shadow-lg shadow-black/30 transition-colors duration-300 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E53935] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C1C1E] sm:w-auto"
+          className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[var(--text)] px-6 text-[10px] font-medium uppercase tracking-[0.22em] text-[var(--bg)] shadow-lg shadow-black/30 transition-colors duration-300 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] sm:w-auto"
         >
           Request a Quote
         </Link>

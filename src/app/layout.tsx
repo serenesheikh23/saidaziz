@@ -61,12 +61,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${bodyFont.variable} ${displayFont.variable} h-full antialiased`}
+      className={`${bodyFont.variable} ${displayFont.variable} h-full antialiased js-reveal`}
     >
-      <body className="flex min-h-full flex-col bg-[#1C1C1E] text-[#EDEDED]">
+      <body className="flex min-h-full flex-col bg-[var(--bg)] text-[var(--text)]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded focus:bg-[#E53935] focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:text-white"
         >
           Skip to content
         </a>

@@ -14,7 +14,7 @@ const LINKS = [
 ] as const;
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E53935] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C1C1E]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]";
 
 function isActive(pathname: string, href: string): boolean {
   return href === "/"
@@ -51,11 +51,21 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  // Track if we've scrolled past 80px for header background
+  const [scrolledPast80, setScrolledPast80] = useState(false);
+
+  useEffect(() => {
+    const rafId = requestAnimationFrame(() => {
+      setScrolledPast80(window.scrollY >= 80);
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, []);
+
   return (
     <header
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-white/5 bg-[#1C1C1E]/85 backdrop-blur-md"
+          ? "border-b border-[var(--hairline)] bg-[rgba(28,28,30,0.80)] backdrop-blur-md"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -128,74 +138,66 @@ export default function Navbar() {
           />
         ) : null}
 
-        {open ? (
-          <motion.nav
-            key="menu"
-            aria-label="Mobile"
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "tween", duration: 0.35, ease: "easeOut" }}
-            className="fixed right-0 top-0 z-50 flex h-full w-[80%] max-w-xs flex-col border-l border-white/10 bg-[#1C1C1E] px-6 py-5 md:hidden"
+{open ? (
+  <div
+    aria-label="Mobile menu"
+    role="dialog"
+    aria-modal="true"
+    className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/80 backdrop-blur-md"
+  >
+    <button
+      aria-label="Close menu"
+      onClick={() => setOpen(false)}
+      className="absolute top-4 right-4 text-2xl text-text-faint hover:text-close focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-[var(--bg)]"
+    >
+      &
+    </button>
+
+    <div className="flex flex-col items-center gap-8">
+      {/* Navigation links with section-index numbers */}
+      <div className="space-y-8">
+        {LINKS.map((link) => {
+          const active = isActive(pathname, link.href);
+          const index = LINKS.indexOf(link) + 1;
+          return (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setOpen(false)}
+              aria-label={link.label}
+              className={`font-display text-5xl tracking-tight text-text transition-colors ${
+                active ? "text-accent" : "text-text-faint"
+              } pt-8`}
+            >
+              <span className="section-index">{index.toString().padStart(2, "0")}</span>
+              {link.label}
+            </Link>
+          );
+        })}
+      </div>
+
+      {/* Contact information */}
+      <div className="mt-8 text-center">
+        <p className="text-[10px] uppercase tracking-[0.3em] text-text-faint">
+          Said Aziz Photography
+        </p>
+        <p className="mt-2 text-base leading-6 text-text">
+          aziz.perspectives@gmail.com · +1 (604) 555-0123
+        </p>
+        <div className="mt-4">
+          <a
+            href="https://instagram.com/saidazizphoto"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block text-[10px] uppercase tracking-[0.3em] text-text-faint hover:text-close"
           >
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] uppercase tracking-[0.32em] text-[#6E6E73]">
-                Menu
-              </span>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Close menu"
-                className={`flex h-10 w-10 items-center justify-center text-2xl leading-none text-[#9A9A9F] hover:text-[#EDEDED] ${focusRing}`}
-              >
-                &times;
-              </button>
-            </div>
-
-            <div className="mt-14 flex flex-col gap-7">
-              {LINKS.map((link) => {
-                const active = isActive(pathname, link.href);
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    className={`font-display text-3xl tracking-tight transition-colors ${focusRing} ${
-                      active ? "text-[#E53935]" : "text-[#EDEDED]"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
-            </div>
-
-            <Link
-              href="/custom-order"
-              onClick={() => setOpen(false)}
-              className={`mt-8 inline-flex h-12 items-center justify-center rounded-full border border-white/25 px-6 text-[10px] font-medium uppercase tracking-[0.2em] text-[#EDEDED] transition-colors hover:border-[#EDEDED] hover:bg-white/5 ${focusRing}`}
-            >
-              Request a Quote
-            </Link>
-
-            <Link
-              href="/policies"
-              onClick={() => setOpen(false)}
-              className={`mt-6 text-[10px] uppercase tracking-[0.3em] text-[#6E6E73] transition-colors hover:text-[#EDEDED] ${focusRing}`}
-            >
-              Policies
-            </Link>
-
-            <div className="mt-auto border-t border-white/10 pt-6">
-              <p className="text-[10px] uppercase tracking-[0.3em] text-[#6E6E73]">
-                Said Aziz Photography
-              </p>
-              <p className="mt-2 text-xs text-[#9A9A9F]">
-                Light, shadow and silence.
-              </p>
-            </div>
-          </motion.nav>
-        ) : null}
+            Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+) : null}
       </AnimatePresence>
     </header>
   );

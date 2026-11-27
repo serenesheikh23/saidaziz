@@ -34,16 +34,16 @@ const STEP_QUESTIONS = [
 ] as const;
 
 const INPUT_CLASS =
-  "h-12 w-full rounded-lg border border-white/10 bg-[#1C1C1E] px-3.5 text-sm text-[#EDEDED] outline-none transition-colors placeholder:text-[#5E5E63] focus:border-[#E53935] focus:ring-1 focus:ring-[#E53935]";
+  "h-12 w-full rounded-lg border border-[var(--hairline)] bg-[var(--bg)] px-3.5 text-sm text-[var(--text)] outline-none transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]";
 
 const TEXTAREA_CLASS =
-  "w-full resize-y rounded-lg border border-white/10 bg-[#1C1C1E] px-3.5 py-3 text-sm leading-6 text-[#EDEDED] outline-none transition-colors placeholder:text-[#5E5E63] focus:border-[#E53935] focus:ring-1 focus:ring-[#E53935]";
+  "w-full resize-y rounded-lg border border-[var(--hairline)] bg-[var(--bg)] px-3.5 py-3 text-sm leading-6 text-[var(--text)] outline-none transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]";
 
 const LABEL_CLASS =
-  "mb-2 block text-[10px] uppercase tracking-[0.24em] text-[#9A9A9F]";
+  "mb-2 block text-[10px] uppercase tracking-[0.24em] text-[var(--text-faint)]";
 
 const OPTIONAL_LABEL = (
-  <span className="normal-case tracking-normal text-[#6E6E73]">(optional)</span>
+  <span className="normal-case tracking-normal text-[var(--text-muted)]">(optional)</span>
 );
 
 function createInitialValues(
@@ -102,7 +102,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
 
   return (
-    <p id={id} role="alert" className="mt-2 text-xs leading-5 text-[#F2B8B6]">
+    <p id={id} role="alert" className="mt-2 text-xs leading-5 text-[var(--accent)]">
       {message}
     </p>
   );
@@ -135,10 +135,10 @@ function OptionCard({
         className="peer sr-only"
       />
       <span
-        className={`flex min-h-[52px] w-full items-center rounded-xl border px-4 py-3 text-sm leading-5 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[#E53935] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#1C1C1E] ${
+        className={`flex min-h-[52px] w-full items-center rounded-xl border px-4 py-3 text-sm leading-5 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--accent)] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[var(--bg)] ${
           checked
-            ? "border-[#E53935] bg-[#E53935]/10 text-[#EDEDED]"
-            : "border-white/10 bg-[#1C1C1E] text-[#C9C9CC] hover:border-white/25"
+            ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--text)]"
+            : "border-[var(--hairline)] bg-[var(--bg)] text-[var(--text-faint)] hover:border-[var(--text-faint)]"
         }`}
       >
         {label}
@@ -339,10 +339,10 @@ export default function QuoteConcierge({
 
   if (state.success) {
     return (
-      <div className="quote-step rounded-xl border border-white/10 bg-[#2A2A2D] p-6 sm:p-10">
+      <div className="quote-step rounded-xl border border-[var(--hairline)] bg-[var(--surface-2)] p-6 sm:p-10">
         <span
           aria-hidden="true"
-          className="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E53935]/30 bg-[#E53935]/10 text-[#E53935]"
+          className="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--accent)]/30 bg-[var(--accent)]/10 text-[var(--accent)]"
         >
           <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4">
             <path
@@ -354,32 +354,32 @@ export default function QuoteConcierge({
             />
           </svg>
         </span>
-        <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#E53935]">
+        <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[var(--accent)]">
           Request received
         </p>
         <h2
           ref={successHeadingRef}
           tabIndex={-1}
-          className="mt-3 font-display text-4xl leading-tight tracking-tight text-[#EDEDED] focus:outline-none sm:text-5xl"
+          className="mt-3 font-display text-4xl leading-tight tracking-tight text-[var(--text)] focus:outline-none sm:text-5xl"
         >
           Thank you, {state.firstName ?? "friend"}.
         </h2>
-        <p className="mt-5 max-w-lg text-base leading-7 text-[#EDEDED]/70">
+        <p className="mt-5 max-w-lg text-base leading-7 text-[var(--text)]/70">
           Said will personally review your request and reply within{" "}
           {responseTimeText}.
         </p>
 
-        <div className="mt-8 border-t border-white/10 pt-6">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[#6E6E73]">
+        <div className="mt-8 border-t border-[var(--hairline)] pt-6">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-[var(--text-muted)]">
             What happens next
           </p>
           <ol className="mt-4 space-y-3">
             {["Reply", "Call", "Proposal", "Booking"].map((item, index) => (
               <li
                 key={item}
-                className="flex items-center gap-4 text-sm text-[#EDEDED]"
+                className="flex items-center gap-4 text-sm text-[var(--text)]"
               >
-                <span className="text-[10px] tracking-[0.2em] text-[#6E6E73]">
+                <span className="text-[10px] tracking-[0.2em] text-[var(--text-muted)]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span>{item}</span>
@@ -400,7 +400,7 @@ export default function QuoteConcierge({
       onKeyDown={handleKeyDown}
       noValidate
       aria-busy={isPending}
-      className="relative rounded-xl border border-white/10 bg-[#2A2A2D] p-5 sm:p-7"
+      className="relative rounded-xl border border-[var(--hairline)] bg-[var(--surface-2)] p-5 sm:p-7"
     >
       <div className="absolute -left-[9999px]" aria-hidden="true">
         <label htmlFor="quote-website">Website</label>
@@ -470,12 +470,12 @@ export default function QuoteConcierge({
       />
 
       {values.photoTitle ? (
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#E53935]/30 bg-[#E53935]/10 px-3 py-1.5 text-xs text-[#EDEDED]">
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-3 py-1.5 text-xs text-[var(--text)]">
           <span>For: {values.photoTitle}</span>
           <button
             type="button"
             onClick={clearPhoto}
-            className="rounded-sm text-[#EDEDED]/60 underline-offset-2 transition-colors hover:text-[#EDEDED] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E53935]/60"
+            className="rounded-sm text-[var(--text)]/60 underline-offset-2 transition-colors hover:text-[var(--text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60"
           >
             Clear
           </button>
@@ -483,12 +483,12 @@ export default function QuoteConcierge({
       ) : null}
 
       <div className="mb-8">
-        <p className="text-[10px] uppercase tracking-[0.28em] text-[#6E6E73]">
+        <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--text-muted)]">
           Step {step} of {QUOTE_STEP_COUNT}
         </p>
         <div className="mt-3 h-px w-full overflow-hidden bg-white/10">
           <div
-            className="h-px bg-[#E53935] transition-[width] duration-300 ease-out"
+            className="h-px bg-[var(--accent)] transition-[width] duration-300 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -503,7 +503,7 @@ export default function QuoteConcierge({
           id="quote-step-heading"
           ref={headingRef}
           tabIndex={-1}
-          className="font-display text-3xl leading-tight tracking-tight text-[#EDEDED] focus:outline-none sm:text-4xl"
+          className="font-display text-[var(--text-faint)]xl leading-tight tracking-tight text-[var(--text)] focus:outline-none sm:text-4xl"
         >
           {STEP_QUESTIONS[step - 1] ?? ""}
         </h2>
@@ -561,12 +561,12 @@ export default function QuoteConcierge({
                 />
               </div>
 
-              <label className="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg border border-white/10 bg-[#1C1C1E] px-4 py-3 text-sm text-[#EDEDED] transition-colors hover:border-white/25">
+              <label className="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg border border-[var(--hairline)] bg-[var(--bg)] px-4 py-3 text-sm text-[var(--text)] transition-colors hover:border-[var(--text-faint)]">
                 <input
                   type="checkbox"
                   checked={values.flexible}
                   onChange={(event) => setFlexible(event.target.checked)}
-                  className="h-4 w-4 accent-[#E53935]"
+                  className="h-4 w-4 accent-[var(--accent)]"
                 />
                 Flexible on the date
               </label>
@@ -689,7 +689,7 @@ export default function QuoteConcierge({
                 <div>
                   <label htmlFor="quote-name" className={LABEL_CLASS}>
                     Name{" "}
-                    <span aria-hidden="true" className="text-[#E53935]">
+                    <span aria-hidden="true" className="text-[var(--accent)]">
                       *
                     </span>
                   </label>
@@ -716,7 +716,7 @@ export default function QuoteConcierge({
                 <div>
                   <label htmlFor="quote-email" className={LABEL_CLASS}>
                     Email{" "}
-                    <span aria-hidden="true" className="text-[#E53935]">
+                    <span aria-hidden="true" className="text-[var(--accent)]">
                       *
                     </span>
                   </label>
@@ -793,14 +793,14 @@ export default function QuoteConcierge({
       {state.error ? (
         <div
           role="alert"
-          className="mt-6 rounded-lg border border-[#E53935]/30 bg-[#E53935]/10 px-4 py-3 text-sm leading-6 text-[#F2B8B6]"
+          className="mt-6 rounded-lg border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-4 py-3 text-sm leading-6 text-[var(--accent)]"
         >
           <p>{state.error}</p>
           <p className="mt-2 text-xs leading-5">
             or email{" "}
             <a
               href="mailto:aziz.perspectives@gmail.com"
-              className="underline decoration-[#F2B8B6]/50 underline-offset-4 transition-colors hover:text-white"
+              className="underline decoration-[var(--accent)]/50 underline-offset-4 transition-colors hover:text-white"
             >
               aziz.perspectives@gmail.com
             </a>{" "}
@@ -815,7 +815,7 @@ export default function QuoteConcierge({
             type="button"
             onClick={goBack}
             disabled={isPending}
-            className="inline-flex h-12 w-full items-center justify-center rounded-full border border-white/15 px-6 text-xs font-medium uppercase tracking-[0.18em] text-[#EDEDED] transition-colors hover:border-white/30 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
+            className="inline-flex h-12 w-full items-center justify-center rounded-full border border-white/15 px-6 text-xs font-medium uppercase tracking-[0.18em] text-[var(--text)] transition-colors hover:border-white/30 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
           >
             Back
           </button>
@@ -827,7 +827,7 @@ export default function QuoteConcierge({
           <button
             type="button"
             onClick={goNext}
-            className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#EDEDED] px-7 text-xs font-medium uppercase tracking-[0.18em] text-[#1C1C1E] transition-colors hover:bg-white sm:w-auto"
+            className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[var(--text)] px-7 text-xs font-medium uppercase tracking-[0.18em] text-[var(--bg)] transition-colors hover:bg-white sm:w-auto"
           >
             Continue
           </button>
@@ -835,7 +835,7 @@ export default function QuoteConcierge({
           <button
             type="submit"
             disabled={isPending}
-            className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#EDEDED] px-7 text-xs font-medium uppercase tracking-[0.18em] text-[#1C1C1E] transition-colors hover:bg-white disabled:cursor-wait disabled:opacity-60 sm:w-auto"
+            className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[var(--text)] px-7 text-xs font-medium uppercase tracking-[0.18em] text-[var(--bg)] transition-colors hover:bg-white disabled:cursor-wait disabled:opacity-60 sm:w-auto"
           >
             {isPending
               ? "Sending…"

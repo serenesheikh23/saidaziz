@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import WhatIDo from "@/components/home/WhatIDo";
+import SelectedReel from "@/components/Reel";
 import FeaturedStory from "@/components/home/FeaturedStory";
 import HowItWorks from "@/components/home/HowItWorks";
 import CredibilityStrip from "@/components/home/CredibilityStrip";
@@ -82,6 +83,7 @@ export default function HomePage() {
       <Hero />
 
       <WhatIDo />
+      <SelectedReel />
       <FeaturedStory
         title={copy.featuredStory.title}
         summary={copy.featuredStory.summary}

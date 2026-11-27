@@ -56,7 +56,7 @@ export default function FeaturedStory({
         id="featured-story"
         className="mx-auto w-full max-w-7xl px-5 py-28 sm:px-8 sm:py-36 lg:py-48 relative isolate"
       >
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#242426] aspect-video md:aspect-[16/9]">
+        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[var(--surface-1)] aspect-video md:aspect-[16/9]">
           {imageSrc ? (
             <Image
               src={imageSrc}
@@ -66,9 +66,9 @@ export default function FeaturedStory({
               className="object-cover transition-transform duration-1000 ease-out"
             />
           ) : (
-            <div className="h-full w-full bg-gradient-to-br from-[#2A2A2D] to-[#1C1C1E]" />
+            <div className="h-full w-full bg-gradient-to-br from-[var(--surface-2)] to-[var(--bg)]" />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1E]/80 via-[#1C1C1E]/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg)]/80 via-[var(--bg)]/30 to-transparent" />
           <div className="absolute left-4 top-4 z-10 max-w-xs">
             <PlaceholderNote
               value={
@@ -88,14 +88,14 @@ export default function FeaturedStory({
         </div>
 
         <div className="mt-12 text-center sm:text-left max-w-2xl mx-auto">
-          <p className="text-[10px] font-medium uppercase tracking-[0.35em] text-[#E53935]">
+          <p className="text-[10px] font-medium uppercase tracking-[0.35em] text-[var(--accent)]">
             Case Study
           </p>
-          <h2 className="mt-4 font-display text-5xl leading-[1.05] tracking-tight text-[#EDEDED] sm:text-6xl">
+          <h2 className="mt-4 font-display text-5xl leading-[1.05] tracking-tight text-[var(--text)] sm:text-6xl">
             {displayTitle}
           </h2>
           <div className="mt-6 max-w-sm">
-            <p className="text-base leading-7 text-[#EDEDED]/70">
+            <p className="text-base leading-7 text-[var(--text)]/70">
               {displaySummary}
             </p>
             <PlaceholderNote
@@ -107,7 +107,7 @@ export default function FeaturedStory({
           </div>
           <Link
             href={displayReadMoreUrl}
-            className="group mt-8 inline-flex items-center gap-2 border border-white/30 px-6 py-2.5 text-[10px] font-medium uppercase tracking-[0.3em] text-[#EDEDED] transition-colors hover:border-[#E53935] hover:bg-[#E53935] hover:text-[#1C1C1E]"
+            className="group mt-8 inline-flex items-center gap-2 border border-white/30 px-6 py-2.5 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--bg)]"
           >
             Read the story
             <span

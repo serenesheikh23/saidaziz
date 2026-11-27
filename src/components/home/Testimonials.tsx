@@ -28,10 +28,10 @@ export default function Testimonials({ quotes }: TestimonialsProps) {
       >
         <div className="flex flex-col gap-5 border-t border-white/10 pt-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[10px] font-medium uppercase tracking-[0.35em] text-[#E53935]">
+            <p className="text-[10px] font-medium uppercase tracking-[0.35em] text-[var(--accent)]">
               What People Say
             </p>
-            <h2 className="mt-3 font-display text-5xl tracking-[-0.03em] text-[#EDEDED] sm:text-6xl md:text-7xl">
+            <h2 className="mt-3 font-display text-5xl tracking-[-0.03em] text-[var(--text)] sm:text-6xl md:text-7xl">
               What People Say
             </h2>
           </div>
@@ -43,19 +43,22 @@ export default function Testimonials({ quotes }: TestimonialsProps) {
 
             return (
               <article key={index} className="flex flex-col gap-4">
-                <blockquote className="text-xl leading-snug text-[#EDEDED]">
+                <blockquote className="text-xl leading-snug text-[var(--text)]">
                   {isPlaceholderQuote ? (
                     <PlaceholderNote value={quote.quote} fallback="testimonial quote" />
                   ) : (
-                    `"${quote.quote}"`
+                    <p className="border-l-2 border-[var(--accent)] pl-4">
+                      " {quote.quote} "
+                      <span className="text-[var(--accent)]">\u201d</span>
+                    </p>
                   )}
                 </blockquote>
                 <div className="flex items-baseline gap-2">
-                  <cite className="font-medium text-[#EDEDED]">
+                  <cite className="font-medium text-[var(--text)]">
                     {quote.name}
                   </cite>
-                  <span className="text-[#EDEDED]/50">·</span>
-                  <span className="text-[#9A9A9F]">{quote.context}</span>
+                  <span className="text-[var(--text)]/50">·</span>
+                  <span className="text-[var(--text-faint)]">{quote.context}</span>
                 </div>
               </article>
             );
